@@ -1,0 +1,2663 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>परीक्षा मित्र | Maharashtra CBT Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700&family=Noto+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #1e40af;
+  --primary-light: #3b82f6;
+  --primary-dark: #1e3a8a;
+  --accent: #f59e0b;
+  --accent-dark: #d97706;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --warning: #f59e0b;
+  --text: #1e293b;
+  --text-muted: #64748b;
+  --text-light: #94a3b8;
+  --bg: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-secondary: #f1f5f9;
+  --border: #e2e8f0;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow: 0 4px 16px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans Devanagari', 'Noto Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+.page { display: none; }
+.page.active { display: block; }
+
+/* ─── NAVBAR ─── */
+.navbar {
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  padding: 0 20px;
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 60px;
+  box-shadow: var(--shadow-sm);
+}
+.nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-logo {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-weight: 700; font-size: 18px; letter-spacing: -1px;
+}
+.nav-title { font-weight: 700; font-size: 17px; color: var(--primary-dark); }
+.nav-title span { color: var(--accent); }
+.nav-actions { display: flex; gap: 8px; align-items: center; }
+
+/* ─── BUTTONS ─── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 9px 18px; border-radius: var(--radius-sm); font-size: 14px;
+  font-weight: 600; cursor: pointer; border: none; text-decoration: none;
+  transition: all 0.2s; font-family: inherit; white-space: nowrap;
+}
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(30,64,175,0.3); }
+.btn-accent { background: var(--accent); color: white; }
+.btn-accent:hover { background: var(--accent-dark); transform: translateY(-1px); }
+.btn-outline { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
+.btn-outline:hover { background: var(--primary); color: white; }
+.btn-ghost { background: transparent; color: var(--text-muted); border: 1.5px solid var(--border); }
+.btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+.btn-success { background: var(--success); color: white; }
+.btn-danger { background: var(--danger); color: white; }
+.btn-lg { padding: 13px 28px; font-size: 15px; border-radius: var(--radius); }
+.btn-sm { padding: 6px 12px; font-size: 13px; border-radius: 6px; }
+.btn-full { width: 100%; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
+
+/* ─── CARDS ─── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.card-body { padding: 20px; }
+.card-hover:hover { box-shadow: var(--shadow); transform: translateY(-2px); transition: all 0.2s; }
+
+/* ─── BADGE ─── */
+.badge {
+  display: inline-flex; align-items: center;
+  padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 600;
+}
+.badge-primary { background: #dbeafe; color: #1e40af; }
+.badge-success { background: #dcfce7; color: #16a34a; }
+.badge-warning { background: #fef3c7; color: #d97706; }
+.badge-danger { background: #fee2e2; color: #dc2626; }
+.badge-gray { background: #f1f5f9; color: #64748b; }
+.badge-free { background: #dcfce7; color: #16a34a; font-size: 11px; padding: 2px 8px; }
+.badge-locked { background: #fee2e2; color: #dc2626; font-size: 11px; padding: 2px 8px; }
+.badge-premium { background: #fef3c7; color: #d97706; font-size: 11px; padding: 2px 8px; }
+
+/* ─── FORMS ─── */
+.form-group { margin-bottom: 16px; }
+.form-label { display: block; font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+.form-input, .form-select, .form-textarea {
+  width: 100%; padding: 11px 14px; border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm); font-size: 15px; font-family: inherit;
+  background: var(--bg-card); color: var(--text); outline: none; transition: border-color 0.2s;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
+.form-hint { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+/* ─── SECTION ─── */
+.section { padding: 60px 20px; }
+.section-sm { padding: 40px 20px; }
+.container { max-width: 1100px; margin: 0 auto; }
+.section-title { font-size: 28px; font-weight: 700; color: var(--text); text-align: center; margin-bottom: 8px; }
+.section-sub { font-size: 16px; color: var(--text-muted); text-align: center; margin-bottom: 40px; }
+
+/* ─── GRID ─── */
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+
+/* ─── DIVIDER ─── */
+.divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+/* ─── ALERT ─── */
+.alert { padding: 12px 16px; border-radius: var(--radius-sm); font-size: 14px; margin-bottom: 16px; }
+.alert-success { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+.alert-danger { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+.alert-warning { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+.alert-info { background: #dbeafe; color: #1e3a8a; border: 1px solid #bfdbfe; }
+
+/* ─── TOAST ─── */
+#toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; }
+.toast {
+  background: #1e293b; color: white; padding: 12px 18px; border-radius: var(--radius-sm);
+  font-size: 14px; box-shadow: var(--shadow-lg); min-width: 250px;
+  animation: toastIn 0.3s ease; max-width: 320px;
+}
+.toast.success { background: #16a34a; }
+.toast.danger { background: #dc2626; }
+@keyframes toastIn { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+
+/* ─── MODAL ─── */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(15,23,42,0.6);
+  z-index: 500; display: flex; align-items: center; justify-content: center;
+  padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal { background: var(--bg-card); border-radius: var(--radius-lg); max-width: 480px; width: 100%; box-shadow: var(--shadow-lg); max-height: 90vh; overflow-y: auto; }
+.modal-header { padding: 20px 24px 0; display: flex; justify-content: space-between; align-items: center; }
+.modal-title { font-size: 18px; font-weight: 700; }
+.modal-body { padding: 20px 24px 24px; }
+.modal-close { background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 20px; padding: 4px; border-radius: 6px; }
+.modal-close:hover { background: var(--bg-secondary); }
+
+/* ─── TABS ─── */
+.tabs { display: flex; border-bottom: 2px solid var(--border); margin-bottom: 24px; }
+.tab-btn {
+  padding: 10px 20px; font-size: 14px; font-weight: 600; color: var(--text-muted);
+  background: none; border: none; cursor: pointer; border-bottom: 2px solid transparent;
+  margin-bottom: -2px; transition: all 0.2s; font-family: inherit;
+}
+.tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+
+/* ─── TABLE ─── */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { background: var(--bg-secondary); padding: 10px 14px; font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; text-align: left; }
+td { padding: 12px 14px; border-bottom: 1px solid var(--border); font-size: 14px; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--bg-secondary); }
+
+/* ─── SIDEBAR ─── */
+.layout-with-sidebar { display: flex; min-height: calc(100vh - 60px); }
+.sidebar {
+  width: 240px; min-width: 240px; background: var(--bg-card); border-right: 1px solid var(--border);
+  padding: 24px 0; position: sticky; top: 60px; height: calc(100vh - 60px); overflow-y: auto;
+}
+.sidebar-section-title { font-size: 11px; font-weight: 700; color: var(--text-light); text-transform: uppercase; letter-spacing: 1px; padding: 0 20px 8px; margin-top: 16px; }
+.sidebar-nav-item {
+  display: flex; align-items: center; gap: 10px; padding: 10px 20px;
+  font-size: 14px; font-weight: 500; color: var(--text-muted); cursor: pointer;
+  transition: all 0.15s; border-left: 3px solid transparent; text-decoration: none;
+}
+.sidebar-nav-item:hover { background: var(--bg-secondary); color: var(--text); }
+.sidebar-nav-item.active { background: #dbeafe; color: var(--primary); border-left-color: var(--primary); font-weight: 600; }
+.sidebar-icon { font-size: 18px; }
+.main-content { flex: 1; padding: 28px; min-width: 0; }
+
+/* ─── STAT CARDS ─── */
+.stat-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 20px; display: flex; align-items: flex-start; gap: 14px;
+}
+.stat-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.stat-icon.blue { background: #dbeafe; color: #1e40af; }
+.stat-icon.green { background: #dcfce7; color: #16a34a; }
+.stat-icon.amber { background: #fef3c7; color: #d97706; }
+.stat-icon.red { background: #fee2e2; color: #dc2626; }
+.stat-value { font-size: 28px; font-weight: 700; color: var(--text); line-height: 1; }
+.stat-label { font-size: 13px; color: var(--text-muted); margin-top: 3px; }
+
+/* ─── PROGRESS ─── */
+.progress-bar { height: 8px; background: var(--bg-secondary); border-radius: 99px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--primary); border-radius: 99px; transition: width 0.3s; }
+.progress-fill.success { background: var(--success); }
+.progress-fill.warning { background: var(--warning); }
+.progress-fill.danger { background: var(--danger); }
+
+/* ── LANDING PAGE ── */
+.hero {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 40%, #2563eb 100%);
+  color: white; padding: 70px 20px 80px; text-align: center; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3);
+  padding: 5px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-bottom: 24px; backdrop-filter: blur(10px);
+}
+.hero-title { font-size: clamp(28px, 5vw, 46px); font-weight: 800; line-height: 1.2; margin-bottom: 16px; }
+.hero-title span { color: #fbbf24; }
+.hero-sub { font-size: 17px; opacity: 0.9; max-width: 580px; margin: 0 auto 36px; line-height: 1.7; }
+.hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.hero-stats { display: flex; gap: 32px; justify-content: center; flex-wrap: wrap; margin-top: 48px; }
+.hero-stat-item { text-align: center; }
+.hero-stat-num { font-size: 32px; font-weight: 800; }
+.hero-stat-label { font-size: 13px; opacity: 0.8; margin-top: 2px; }
+
+.exam-cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.exam-cat-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 20px; text-align: center; cursor: pointer;
+  transition: all 0.2s; text-decoration: none;
+}
+.exam-cat-card:hover { border-color: var(--primary-light); box-shadow: var(--shadow); transform: translateY(-3px); }
+.exam-cat-icon { font-size: 36px; margin-bottom: 10px; }
+.exam-cat-name { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.exam-cat-count { font-size: 13px; color: var(--text-muted); }
+
+.pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.pricing-card {
+  background: var(--bg-card); border: 1.5px solid var(--border); border-radius: var(--radius-lg);
+  padding: 28px; position: relative; transition: all 0.2s;
+}
+.pricing-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+.pricing-card.popular { border-color: var(--primary); }
+.popular-badge {
+  position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  background: var(--primary); color: white; font-size: 12px; font-weight: 700;
+  padding: 4px 14px; border-radius: 20px; white-space: nowrap;
+}
+.pricing-name { font-size: 14px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+.pricing-price { font-size: 42px; font-weight: 800; color: var(--text); }
+.pricing-price sub { font-size: 18px; font-weight: 500; }
+.pricing-desc { font-size: 14px; color: var(--text-muted); margin: 8px 0 20px; }
+.pricing-features { list-style: none; margin-bottom: 24px; }
+.pricing-features li { font-size: 14px; padding: 5px 0; display: flex; align-items: center; gap: 8px; color: var(--text); }
+.pricing-features li::before { content: '✓'; color: var(--success); font-weight: 700; }
+
+.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.feature-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+.feature-icon { font-size: 32px; margin-bottom: 12px; }
+.feature-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.feature-desc { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+
+.testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.testimonial-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+.testimonial-text { font-size: 15px; color: var(--text); line-height: 1.7; margin-bottom: 16px; font-style: italic; }
+.testimonial-author { display: flex; align-items: center; gap: 12px; }
+.testimonial-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--primary-light); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+.testimonial-name { font-weight: 700; font-size: 14px; }
+.testimonial-role { font-size: 13px; color: var(--text-muted); }
+.stars { color: #f59e0b; font-size: 14px; }
+
+/* ── AUTH PAGE ── */
+.auth-page { min-height: 100vh; background: linear-gradient(135deg, #eff6ff, #fff, #eff6ff); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.auth-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 40px; width: 100%; max-width: 400px; box-shadow: var(--shadow-lg); }
+.auth-logo { text-align: center; margin-bottom: 28px; }
+.auth-logo-icon { width: 56px; height: 56px; border-radius: 14px; background: linear-gradient(135deg, var(--primary), var(--primary-light)); display: flex; align-items: center; justify-content: center; color: white; font-size: 26px; margin: 0 auto 12px; font-weight: 800; }
+.auth-logo-title { font-size: 22px; font-weight: 800; color: var(--primary-dark); }
+.auth-logo-sub { font-size: 14px; color: var(--text-muted); margin-top: 2px; }
+.auth-tabs { display: flex; margin-bottom: 28px; background: var(--bg-secondary); border-radius: var(--radius-sm); padding: 3px; }
+.auth-tab-btn { flex: 1; padding: 8px; border-radius: 6px; border: none; background: none; font-size: 14px; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: all 0.2s; font-family: inherit; }
+.auth-tab-btn.active { background: white; color: var(--primary); box-shadow: var(--shadow-sm); }
+
+/* ── DASHBOARD ── */
+.exam-selector-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.exam-selector-card {
+  background: var(--bg-card); border: 1.5px solid var(--border); border-radius: var(--radius);
+  padding: 20px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 14px;
+}
+.exam-selector-card:hover { border-color: var(--primary-light); box-shadow: var(--shadow); }
+.exam-selector-card.selected { border-color: var(--primary); background: #eff6ff; }
+.exam-sel-icon { font-size: 32px; }
+.exam-sel-name { font-size: 16px; font-weight: 700; }
+.exam-sel-desc { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+.test-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px 20px; display: flex; align-items: center; gap: 14px; margin-bottom: 10px;
+  transition: all 0.2s;
+}
+.test-card:hover { box-shadow: var(--shadow); }
+.test-card-icon { font-size: 24px; flex-shrink: 0; }
+.test-card-info { flex: 1; }
+.test-card-name { font-size: 15px; font-weight: 700; }
+.test-card-meta { font-size: 13px; color: var(--text-muted); margin-top: 3px; }
+.test-card-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.lock-icon { font-size: 18px; color: var(--text-light); }
+
+/* ── CBT ENGINE ── */
+.cbt-page { background: #f8fafc; min-height: 100vh; }
+.cbt-header {
+  background: var(--primary-dark); color: white; padding: 0 20px;
+  display: flex; align-items: center; justify-content: space-between; height: 60px;
+  position: sticky; top: 0; z-index: 100;
+}
+.cbt-title { font-size: 15px; font-weight: 700; }
+.cbt-timer {
+  background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3);
+  padding: 6px 14px; border-radius: 20px; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums;
+  display: flex; align-items: center; gap: 6px;
+}
+.cbt-timer.warning { background: rgba(234,179,8,0.3); border-color: rgba(234,179,8,0.6); color: #fef08a; }
+.cbt-timer.danger { background: rgba(239,68,68,0.3); border-color: rgba(239,68,68,0.6); color: #fca5a5; }
+.cbt-body { display: flex; gap: 0; min-height: calc(100vh - 60px); }
+.cbt-question-area { flex: 1; padding: 24px; min-width: 0; }
+.cbt-palette-area { width: 260px; padding: 16px; background: var(--bg-card); border-left: 1px solid var(--border); }
+@media (max-width: 768px) {
+  .cbt-palette-area { display: none; }
+  .cbt-mobile-palette-btn { display: flex !important; }
+}
+.cbt-mobile-palette-btn { display: none; }
+.question-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 16px; }
+.question-number { font-size: 13px; font-weight: 700; color: var(--text-muted); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+.question-text { font-size: 16px; font-weight: 500; line-height: 1.7; margin-bottom: 24px; color: var(--text); }
+.options-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.option-item {
+  border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+  padding: 13px 16px; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; gap: 12px; background: white;
+}
+.option-item:hover { border-color: var(--primary-light); background: #eff6ff; }
+.option-item.selected { border-color: var(--primary); background: #eff6ff; }
+.option-item.correct { border-color: var(--success); background: #dcfce7; }
+.option-item.incorrect { border-color: var(--danger); background: #fee2e2; }
+.option-letter {
+  width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--border);
+  display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700;
+  flex-shrink: 0; color: var(--text-muted);
+}
+.option-item.selected .option-letter { background: var(--primary); border-color: var(--primary); color: white; }
+.option-item.correct .option-letter { background: var(--success); border-color: var(--success); color: white; }
+.option-item.incorrect .option-letter { background: var(--danger); border-color: var(--danger); color: white; }
+.option-text { font-size: 15px; flex: 1; }
+.cbt-nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; background: var(--bg-card); border-top: 1px solid var(--border); }
+
+.palette-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.palette-legend-item { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-muted); }
+.pal-dot { width: 16px; height: 16px; border-radius: 4px; }
+.palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.palette-btn {
+  width: 36px; height: 36px; border-radius: 6px; border: 1.5px solid var(--border);
+  background: white; font-size: 12px; font-weight: 600; cursor: pointer;
+  transition: all 0.15s; display: flex; align-items: center; justify-content: center;
+}
+.palette-btn.answered { background: var(--primary); border-color: var(--primary); color: white; }
+.palette-btn.marked { background: #7c3aed; border-color: #7c3aed; color: white; }
+.palette-btn.marked-answered { background: #7c3aed; border-color: #059669; box-shadow: 0 0 0 2px #059669; color: white; }
+.palette-btn.current { box-shadow: 0 0 0 2px var(--primary); }
+
+/* ── RESULT PAGE ── */
+.result-hero { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: white; padding: 40px 20px; text-align: center; }
+.result-score { font-size: 72px; font-weight: 800; line-height: 1; }
+.result-total { font-size: 22px; opacity: 0.8; }
+.result-grade { font-size: 20px; font-weight: 700; margin: 12px 0; }
+.result-stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 400px; margin: 24px auto 0; }
+.result-stat { background: rgba(255,255,255,0.15); border-radius: var(--radius-sm); padding: 14px; text-align: center; }
+.result-stat-num { font-size: 28px; font-weight: 800; }
+.result-stat-label { font-size: 12px; opacity: 0.8; margin-top: 2px; }
+.chart-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.chart-bar-label { font-size: 13px; color: var(--text-muted); min-width: 100px; }
+.chart-bar-track { flex: 1; height: 20px; background: var(--bg-secondary); border-radius: 4px; overflow: hidden; }
+.chart-bar-fill { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: 8px; font-size: 12px; font-weight: 700; color: white; transition: width 0.6s; }
+
+/* ── LEADERBOARD ── */
+.leaderboard-row { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-bottom: 1px solid var(--border); }
+.leaderboard-rank { font-size: 18px; font-weight: 800; min-width: 36px; }
+.leaderboard-rank.gold { color: #d97706; }
+.leaderboard-rank.silver { color: #64748b; }
+.leaderboard-rank.bronze { color: #b45309; }
+.leaderboard-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--bg-secondary); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: var(--primary); }
+.leaderboard-name { flex: 1; font-weight: 600; font-size: 15px; }
+.leaderboard-score { font-size: 18px; font-weight: 800; color: var(--primary); }
+.leaderboard-percent { font-size: 12px; color: var(--text-muted); }
+
+/* ── PAYMENT ── */
+.qr-box { border: 2px dashed var(--primary-light); border-radius: var(--radius); padding: 30px; text-align: center; background: #eff6ff; margin-bottom: 16px; }
+.qr-placeholder { width: 160px; height: 160px; border: 3px solid var(--primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-size: 13px; color: var(--text-muted); background: white; }
+.upi-id { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; font-family: monospace; font-size: 16px; font-weight: 700; color: var(--primary); text-align: center; margin-bottom: 12px; }
+
+/* ── ADMIN ── */
+.admin-header { background: #0f172a; color: white; padding: 0 24px; height: 60px; display: flex; align-items: center; justify-content: space-between; }
+.admin-nav { background: #1e293b; color: white; }
+.admin-sidebar .sidebar-nav-item { color: #94a3b8; }
+.admin-sidebar .sidebar-nav-item:hover { background: rgba(255,255,255,0.08); color: white; }
+.admin-sidebar .sidebar-nav-item.active { background: rgba(59,130,246,0.2); color: #60a5fa; border-left-color: #60a5fa; }
+.admin-sidebar-label { padding: 0 20px; font-size: 11px; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 1px; margin: 16px 0 4px; }
+
+/* ─── CSV UPLOAD ─── */
+.csv-drop { border: 2px dashed var(--border); border-radius: var(--radius); padding: 40px; text-align: center; background: var(--bg-secondary); cursor: pointer; transition: all 0.2s; }
+.csv-drop:hover { border-color: var(--primary-light); background: #eff6ff; }
+.csv-drop-icon { font-size: 40px; margin-bottom: 12px; }
+.csv-drop-text { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+.csv-drop-sub { font-size: 13px; color: var(--text-muted); }
+
+/* ─── SUBSCRIPTION CARD ─── */
+.sub-card { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: white; border-radius: var(--radius); padding: 20px; margin-bottom: 16px; }
+.sub-status-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; display: inline-block; margin-right: 6px; }
+
+/* ─── UTIL ─── */
+.flex { display: flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.flex-gap-8 { gap: 8px; }
+.flex-gap-12 { gap: 12px; }
+.flex-gap-16 { gap: 16px; }
+.flex-col { flex-direction: column; }
+.text-center { text-align: center; }
+.text-muted { color: var(--text-muted); }
+.text-sm { font-size: 13px; }
+.text-lg { font-size: 17px; }
+.fw-700 { font-weight: 700; }
+.mt-8 { margin-top: 8px; }
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.mt-24 { margin-top: 24px; }
+.mb-8 { margin-bottom: 8px; }
+.mb-16 { margin-bottom: 16px; }
+.mb-24 { margin-bottom: 24px; }
+.p-20 { padding: 20px; }
+.hidden { display: none !important; }
+
+/* ─── DARK OVERLAY SCROLL FIX ─── */
+body.modal-open { overflow: hidden; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .main-content { padding: 16px; }
+  .section { padding: 40px 16px; }
+  .hero { padding: 50px 16px 60px; }
+  .hero-stats { gap: 20px; }
+  .cbt-question-area { padding: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     TOAST CONTAINER
+════════════════════════════════════ -->
+<div id="toast-container"></div>
+
+<!-- ══════════════════════════════════
+     PAGE: LANDING
+════════════════════════════════════ -->
+<div id="page-landing" class="page active">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a class="nav-brand" href="#" onclick="showPage('landing')">
+      <div class="nav-logo">प</div>
+      <span class="nav-title">परीक्षा<span>मित्र</span></span>
+    </a>
+    <div class="nav-actions">
+      <button class="btn btn-ghost btn-sm" onclick="showPage('auth')">लॉगिन</button>
+      <button class="btn btn-primary btn-sm" onclick="showPage('auth')">नोंदणी करा</button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div style="position:relative;z-index:1">
+      <div class="hero-badge">🏆 महाराष्ट्रातील #1 CBT प्लॅटफॉर्म</div>
+      <h1 class="hero-title">
+        सरकारी परीक्षांची<br><span>स्मार्ट तयारी</span> करा
+      </h1>
+      <p class="hero-sub">
+        पोलीस भरती, तलाठी, ग्रामसेवक, आरोग्य सेवक — सर्व परीक्षांसाठी<br>
+        वास्तविक CBT पर्यावरणात सराव करा. पहिली चाचणी <strong>मोफत!</strong>
+      </p>
+      <div class="hero-btns">
+        <button class="btn btn-accent btn-lg" onclick="showPage('auth')">🎯 मोफत चाचणी द्या</button>
+        <button class="btn btn-outline btn-lg" style="color:white;border-color:rgba(255,255,255,0.5)" onclick="document.getElementById('pricing-section').scrollIntoView({behavior:'smooth'})">📋 सर्व योजना पाहा</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat-item"><div class="hero-stat-num">50,000+</div><div class="hero-stat-label">नोंदणीकृत विद्यार्थी</div></div>
+        <div class="hero-stat-item"><div class="hero-stat-num">500+</div><div class="hero-stat-label">Mock Tests</div></div>
+        <div class="hero-stat-item"><div class="hero-stat-num">92%</div><div class="hero-stat-label">यश दर</div></div>
+        <div class="hero-stat-item"><div class="hero-stat-num">4.8★</div><div class="hero-stat-label">Rating</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Free test banner -->
+  <div style="background:linear-gradient(90deg,#d97706,#f59e0b);padding:14px 20px;text-align:center;color:white">
+    <strong>🎁 पहिली चाचणी संपूर्ण मोफत!</strong> — कोणतेही पेमेंट नाही. आत्ताच नोंदणी करा!
+    <button class="btn btn-sm" style="background:white;color:#d97706;margin-left:12px;border-radius:20px" onclick="showPage('auth')">सुरू करा →</button>
+  </div>
+
+  <!-- Exam Categories -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">परीक्षा श्रेण्या</h2>
+      <p class="section-sub">आपल्या परीक्षेनुसार सराव करा</p>
+      <div class="exam-cat-grid">
+        <div class="exam-cat-card" onclick="showPage('auth')">
+          <div class="exam-cat-icon">👮</div>
+          <div class="exam-cat-name">पोलीस भरती</div>
+          <div class="exam-cat-count">120+ Tests • Free test उपलब्ध</div>
+          <div style="margin-top:8px"><span class="badge badge-success">Active</span></div>
+        </div>
+        <div class="exam-cat-card" onclick="showPage('auth')">
+          <div class="exam-cat-icon">📋</div>
+          <div class="exam-cat-name">तलाठी भरती</div>
+          <div class="exam-cat-count">80+ Tests • Free test उपलब्ध</div>
+          <div style="margin-top:8px"><span class="badge badge-success">Active</span></div>
+        </div>
+        <div class="exam-cat-card" onclick="showPage('auth')">
+          <div class="exam-cat-icon">🌾</div>
+          <div class="exam-cat-name">ग्रामसेवक</div>
+          <div class="exam-cat-count">60+ Tests • लवकरच येत आहे</div>
+          <div style="margin-top:8px"><span class="badge badge-warning">Coming Soon</span></div>
+        </div>
+        <div class="exam-cat-card" onclick="showPage('auth')">
+          <div class="exam-cat-icon">🏥</div>
+          <div class="exam-cat-name">आरोग्य सेवक</div>
+          <div class="exam-cat-count">40+ Tests • Free test उपलब्ध</div>
+          <div style="margin-top:8px"><span class="badge badge-success">Active</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" style="background:var(--bg-secondary)">
+    <div class="container">
+      <h2 class="section-title">का निवडावे परीक्षामित्र?</h2>
+      <p class="section-sub">वास्तविक CBT सारखेच पर्यावरण, सखोल विश्लेषण</p>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">⏱️</div>
+          <div class="feature-title">वास्तविक CBT Timer</div>
+          <div class="feature-desc">प्रत्यक्ष परीक्षेसारखाच countdown timer. Question palette सह संपूर्ण CBT अनुभव.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <div class="feature-title">सखोल विश्लेषण</div>
+          <div class="feature-desc">Subject-wise performance, accuracy rate, weak areas identify करणे. प्रत्येक चाचणीनंतर तपशीलवार अहवाल.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🏆</div>
+          <div class="feature-title">Leaderboard Ranking</div>
+          <div class="feature-desc">हजारो विद्यार्थ्यांमध्ये आपली रँक जाणून घ्या. Percentile score मिळवा.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <div class="feature-title">Mobile Optimized</div>
+          <div class="feature-desc">मोबाईलवर अगदी सहज वापरता येणारे UI. कधीही, कुठेही सराव करा.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔄</div>
+          <div class="feature-title">प्रश्न Shuffle</div>
+          <div class="feature-desc">Admin-controlled question आणि option shuffling. प्रत्येक वेळी वेगळी चाचणी.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🇮🇳</div>
+          <div class="feature-title">मराठी भाषा</div>
+          <div class="feature-desc">संपूर्ण मराठीत प्रश्न, सूचना आणि विश्लेषण. Noto Sans Devanagari font वापर.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section" id="pricing-section">
+    <div class="container">
+      <h2 class="section-title">सर्वोत्तम किंमत योजना</h2>
+      <p class="section-sub">आपल्या गरजेनुसार योजना निवडा. पहिली चाचणी नेहमी मोफत!</p>
+      <div class="pricing-grid" id="landing-pricing">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section" style="background:var(--bg-secondary)">
+    <div class="container">
+      <h2 class="section-title">यशस्वी विद्यार्थ्यांचे अनुभव</h2>
+      <p class="section-sub">त्यांनी केले, तुम्हीही करू शकता!</p>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text mt-8">"परीक्षामित्रमुळे माझी CBT ची भीती पूर्णपणे गेली. Daily practice मुळे पोलीस भरती मध्ये first attempt ला selection झाले!"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">RP</div>
+            <div><div class="testimonial-name">राहुल पाटील</div><div class="testimonial-role">पोलीस कॉन्स्टेबल, पुणे</div></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text mt-8">"Question analysis खूप उपयुक्त आहे. Weak topics identify करून त्यावर काम केले. तलाठी भरती मध्ये 78% गुण मिळवले!"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">PS</div>
+            <div><div class="testimonial-name">प्रिया शिंदे</div><div class="testimonial-role">तलाठी, नाशिक</div></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text mt-8">"मोबाईलवर सहज वापरता येते. Offline वेळात practice केली. Rank leaderboard मुळे competition समजते."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">AM</div>
+            <div><div class="testimonial-name">अक्षय मोरे</div><div class="testimonial-role">ग्रामसेवक, कोल्हापूर</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" style="background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:white;text-align:center">
+    <h2 style="font-size:30px;font-weight:800;margin-bottom:12px">आजच सुरुवात करा!</h2>
+    <p style="font-size:16px;opacity:0.9;margin-bottom:28px">पहिली चाचणी मोफत आहे. कोणतेही क्रेडिट कार्ड नाही.</p>
+    <button class="btn btn-accent btn-lg" onclick="showPage('auth')">🚀 आत्ता नोंदणी करा — मोफत</button>
+  </section>
+
+  <!-- Footer -->
+  <footer style="background:#0f172a;color:#94a3b8;padding:30px 20px;text-align:center">
+    <div style="font-size:18px;font-weight:800;color:white;margin-bottom:8px">परीक्षामित्र</div>
+    <div style="font-size:14px">महाराष्ट्र सरकारी परीक्षा तयारी प्लॅटफॉर्म</div>
+    <div style="margin-top:16px;font-size:13px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap">
+      <span>गोपनीयता धोरण</span>
+      <span>सेवा अटी</span>
+      <span>संपर्क: pariksha.mitra@gmail.com</span>
+    </div>
+    <div style="margin-top:12px;font-size:13px">© 2025 परीक्षामित्र. सर्व हक्क राखीव.</div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: AUTH
+════════════════════════════════════ -->
+<div id="page-auth" class="page">
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="auth-logo-icon">प</div>
+        <div class="auth-logo-title">परीक्षामित्र</div>
+        <div class="auth-logo-sub">Maharashtra CBT Platform</div>
+      </div>
+      <div class="auth-tabs">
+        <button class="auth-tab-btn active" onclick="switchAuthTab('login')">लॉगिन</button>
+        <button class="auth-tab-btn" onclick="switchAuthTab('register')">नोंदणी</button>
+      </div>
+
+      <!-- Login Form -->
+      <div id="auth-login-form">
+        <div class="form-group">
+          <label class="form-label">मोबाईल नंबर</label>
+          <input type="text" class="form-input" id="login-mobile" placeholder="मोबाईल नंबर / admin">
+        </div>
+        <div class="form-group">
+          <label class="form-label">पासवर्ड</label>
+          <input type="password" class="form-input" id="login-password" placeholder="पासवर्ड टाका">
+        </div>
+        <button class="btn btn-primary btn-full btn-lg mt-8" onclick="doLogin()">लॉगिन करा</button>
+
+
+      </div>
+
+      <!-- Register Form -->
+      <div id="auth-register-form" class="hidden">
+        <div class="form-group">
+          <label class="form-label">पूर्ण नाव</label>
+          <input type="text" class="form-input" id="reg-name" placeholder="आपले पूर्ण नाव">
+        </div>
+        <div class="form-group">
+          <label class="form-label">मोबाईल नंबर</label>
+          <input type="tel" class="form-input" id="reg-mobile" placeholder="10 अंकी मोबाईल नंबर" maxlength="10">
+        </div>
+        <div class="form-group">
+          <label class="form-label">पासवर्ड</label>
+          <input type="password" class="form-input" id="reg-password" placeholder="किमान 6 अक्षरे">
+        </div>
+        <div class="form-group">
+          <label class="form-label">जिल्हा</label>
+          <select class="form-select" id="reg-district">
+            <option value="">जिल्हा निवडा</option>
+            <option>पुणे</option><option>नाशिक</option><option>औरंगाबाद</option>
+            <option>नागपूर</option><option>मुंबई</option><option>सोलापूर</option>
+            <option>कोल्हापूर</option><option>सातारा</option><option>सांगली</option>
+            <option>अहमदनगर</option><option>लातूर</option><option>अमरावती</option>
+          </select>
+        </div>
+        <button class="btn btn-primary btn-full btn-lg mt-8" onclick="doRegister()">नोंदणी करा</button>
+      </div>
+
+      <div class="text-center mt-12">
+        <button class="btn btn-ghost btn-sm" onclick="showPage('landing')">← मुख्यपृष्ठावर जा</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: DASHBOARD
+════════════════════════════════════ -->
+<div id="page-dashboard" class="page">
+  <nav class="navbar">
+    <a class="nav-brand" href="#" onclick="showPage('dashboard')">
+      <div class="nav-logo">प</div>
+      <span class="nav-title">परीक्षा<span>मित्र</span></span>
+    </a>
+    <div class="nav-actions">
+      <span id="user-greeting" class="text-sm text-muted" style="display:none"></span>
+      <button class="btn btn-ghost btn-sm" onclick="logout()">लॉगआउट</button>
+    </div>
+  </nav>
+
+  <div class="layout-with-sidebar">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-section-title">मुख्य मेनू</div>
+      <div class="sidebar-nav-item active" onclick="showDashTab('home')">
+        <span class="sidebar-icon">🏠</span> डॅशबोर्ड
+      </div>
+      <div class="sidebar-nav-item" onclick="showDashTab('tests')">
+        <span class="sidebar-icon">📝</span> माझ्या चाचण्या
+      </div>
+      <div class="sidebar-nav-item" onclick="showDashTab('results')">
+        <span class="sidebar-icon">📊</span> निकाल
+      </div>
+      <div class="sidebar-nav-item" onclick="showDashTab('leaderboard')">
+        <span class="sidebar-icon">🏆</span> Leaderboard
+      </div>
+      <div class="sidebar-section-title">सदस्यता</div>
+      <div class="sidebar-nav-item" onclick="showDashTab('plans')">
+        <span class="sidebar-icon">💎</span> योजना खरेदी करा
+      </div>
+      <div class="sidebar-nav-item" onclick="showDashTab('payment')">
+        <span class="sidebar-icon">💳</span> पेमेंट स्थिती
+      </div>
+      <div class="sidebar-section-title">खाते</div>
+      <div class="sidebar-nav-item" onclick="showDashTab('profile')">
+        <span class="sidebar-icon">👤</span> प्रोफाईल
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+      <!-- HOME Tab -->
+      <div id="dash-home" class="tab-pane active">
+        <div class="flex-between mb-24">
+          <div>
+            <h1 style="font-size:22px;font-weight:800" id="welcome-name">नमस्कार!</h1>
+            <p class="text-muted text-sm">आजची तयारी सुरू करा 📚</p>
+          </div>
+          <div id="active-sub-badge" class="hidden">
+            <span class="badge badge-success">✓ Pro Active</span>
+          </div>
+        </div>
+
+        <!-- Subscription card if active -->
+        <div id="sub-banner" class="sub-card hidden mb-24">
+          <div class="flex-between">
+            <div>
+              <div><span class="sub-status-dot"></span><strong>सदस्यता सक्रिय आहे</strong></div>
+              <div style="font-size:13px;opacity:0.8;margin-top:4px" id="sub-expiry">Valid till: --</div>
+            </div>
+            <div style="font-size:32px">💎</div>
+          </div>
+          <div class="progress-bar mt-12" style="background:rgba(255,255,255,0.2)">
+            <div class="progress-fill" id="sub-progress" style="width:60%;background:white;opacity:0.8"></div>
+          </div>
+          <div style="font-size:12px;opacity:0.7;margin-top:6px" id="sub-tests-left">Tests remaining: --</div>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid-4 mb-24">
+          <div class="stat-card">
+            <div class="stat-icon blue">📝</div>
+            <div><div class="stat-value" id="stat-total">0</div><div class="stat-label">चाचण्या दिल्या</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green">✅</div>
+            <div><div class="stat-value" id="stat-avg">0%</div><div class="stat-label">सरासरी Score</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon amber">🏆</div>
+            <div><div class="stat-value" id="stat-rank">#--</div><div class="stat-label">Best Rank</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon red">🎯</div>
+            <div><div class="stat-value" id="stat-streak">0</div><div class="stat-label">Day Streak</div></div>
+          </div>
+        </div>
+
+        <!-- Exam Category Selector -->
+        <h2 style="font-size:18px;font-weight:700;margin-bottom:16px">परीक्षा निवडा</h2>
+        <div class="exam-selector-grid mb-24">
+          <div class="exam-selector-card selected" onclick="selectExamCat(this,'police')">
+            <span class="exam-sel-icon">👮</span>
+            <div>
+              <div class="exam-sel-name">पोलीस भरती</div>
+              <div class="exam-sel-desc">120+ Tests उपलब्ध</div>
+            </div>
+          </div>
+          <div class="exam-selector-card" onclick="selectExamCat(this,'talathi')">
+            <span class="exam-sel-icon">📋</span>
+            <div>
+              <div class="exam-sel-name">तलाठी भरती</div>
+              <div class="exam-sel-desc">80+ Tests उपलब्ध</div>
+            </div>
+          </div>
+          <div class="exam-selector-card" onclick="selectExamCat(this,'gramsevak')">
+            <span class="exam-sel-icon">🌾</span>
+            <div>
+              <div class="exam-sel-name">ग्रामसेवक</div>
+              <div class="exam-sel-desc">60+ Tests उपलब्ध</div>
+            </div>
+          </div>
+          <div class="exam-selector-card" onclick="selectExamCat(this,'arogya')">
+            <span class="exam-sel-icon">🏥</span>
+            <div>
+              <div class="exam-sel-name">आरोग्य सेवक</div>
+              <div class="exam-sel-desc">40+ Tests उपलब्ध</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Test List -->
+        <div class="flex-between mb-16">
+          <h2 style="font-size:18px;font-weight:700" id="test-list-title">पोलीस भरती — चाचण्या</h2>
+        </div>
+        <div id="test-list-container">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- TESTS Tab -->
+      <div id="dash-tests" class="tab-pane">
+        <h1 style="font-size:22px;font-weight:800;margin-bottom:24px">माझ्या सर्व चाचण्या</h1>
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTestsTab('available')">उपलब्ध</button>
+          <button class="tab-btn" onclick="switchTestsTab('completed')">पूर्ण केलेल्या</button>
+        </div>
+        <div id="available-tests-list"><!-- populated by JS --></div>
+        <div id="completed-tests-list" class="hidden"><!-- populated by JS --></div>
+      </div>
+
+      <!-- RESULTS Tab -->
+      <div id="dash-results" class="tab-pane">
+        <h1 style="font-size:22px;font-weight:800;margin-bottom:24px">माझे निकाल</h1>
+        <div class="card">
+          <div class="card-body">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>चाचणी</th>
+                    <th>Score</th>
+                    <th>Accuracy</th>
+                    <th>Rank</th>
+                    <th>दिनांक</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="results-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEADERBOARD Tab -->
+      <div id="dash-leaderboard" class="tab-pane">
+        <h1 style="font-size:22px;font-weight:800;margin-bottom:24px">🏆 Leaderboard</h1>
+        <div style="margin-bottom:16px">
+          <select class="form-select" style="max-width:280px" onchange="loadLeaderboard(this.value)">
+            <option value="police">पोलीस भरती</option>
+            <option value="talathi">तलाठी भरती</option>
+            <option value="gramsevak">ग्रामसेवक</option>
+          </select>
+        </div>
+        <div class="card">
+          <div id="leaderboard-list"></div>
+        </div>
+      </div>
+
+      <!-- PLANS Tab -->
+      <div id="dash-plans" class="tab-pane">
+        <h1 style="font-size:22px;font-weight:800;margin-bottom:24px">💎 योजना खरेदी करा</h1>
+        <div class="alert alert-info mb-24">🎁 तुमची पहिली मोफत चाचणी उपलब्ध आहे! सुरू करण्यासाठी वरील "चाचण्या" विभाग पाहा.</div>
+        <div class="pricing-grid" id="dashboard-pricing"></div>
+      </div>
+
+      <!-- PAYMENT Tab -->
+      <div id="dash-payment" class="tab-pane">
+        <h1 style="font-size:22px;font-weight:800;margin-bottom:24px">💳 पेमेंट</h1>
+        <div id="payment-pending-list"><!-- populated by JS --></div>
+        <div id="payment-form-container" class="hidden"><!-- payment form populated by JS --></div>
+      </div>
+
+      <!-- PROFILE Tab -->
+      <div id="dash-profile" class="tab-pane">
+        <h1 style="font-size:22px;font-weight:800;margin-bottom:24px">👤 प्रोफाईल</h1>
+        <div class="card">
+          <div class="card-body">
+            <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px">
+              <div style="width:64px;height:64px;border-radius:50%;background:var(--primary);color:white;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700" id="profile-avatar">?</div>
+              <div>
+                <div id="profile-name" style="font-size:20px;font-weight:700"></div>
+                <div id="profile-mobile" class="text-muted text-sm"></div>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">नाव</label>
+                <input type="text" class="form-input" id="profile-name-input">
+              </div>
+              <div class="form-group">
+                <label class="form-label">मोबाईल</label>
+                <input type="tel" class="form-input" id="profile-mobile-input" disabled>
+              </div>
+              <div class="form-group">
+                <label class="form-label">जिल्हा</label>
+                <input type="text" class="form-input" id="profile-district-input">
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="saveProfile()">प्रोफाईल जतन करा</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: CBT TEST
+════════════════════════════════════ -->
+<div id="page-cbt" class="page cbt-page">
+  <div class="cbt-header">
+    <div>
+      <div class="cbt-title" id="cbt-test-title">Mock Test</div>
+      <div style="font-size:12px;opacity:0.7" id="cbt-test-meta">60 प्रश्न • 60 मिनिटे</div>
+    </div>
+    <div class="cbt-timer" id="cbt-timer">⏱ 60:00</div>
+    <button class="btn btn-sm" style="background:rgba(255,255,255,0.15);color:white;border:1px solid rgba(255,255,255,0.3)" onclick="showSubmitConfirm()">जमा करा</button>
+  </div>
+
+  <div class="cbt-body">
+    <div class="cbt-question-area">
+      <!-- Question Card -->
+      <div class="question-card">
+        <div class="flex-between mb-16">
+          <div class="question-number" id="q-number">प्रश्न 1 / 30</div>
+          <div style="display:flex;gap:8px">
+            <span id="q-subject-badge" class="badge badge-primary">Polity</span>
+            <span id="q-marks-badge" class="badge badge-gray">+1 / -0.25</span>
+          </div>
+        </div>
+        <p class="question-text" id="q-text">प्रश्न येथे दिसेल...</p>
+        <ul class="options-list" id="options-list"></ul>
+      </div>
+
+      <!-- Explanation (shown after submit) -->
+      <div id="explanation-box" class="card hidden" style="border-left:4px solid var(--success)">
+        <div class="card-body">
+          <div style="font-weight:700;color:var(--success);margin-bottom:8px">✅ स्पष्टीकरण</div>
+          <div id="explanation-text" class="text-sm"></div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="cbt-nav-bar">
+        <button class="btn btn-ghost" onclick="prevQuestion()">← मागील</button>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-ghost btn-sm" onclick="markForReview()" id="mark-review-btn">🔖 Review साठी</button>
+          <button class="btn btn-ghost btn-sm" onclick="clearAnswer()">🗑 उत्तर साफ</button>
+        </div>
+        <button class="btn btn-primary" onclick="nextQuestion()">पुढील →</button>
+      </div>
+
+      <!-- Mobile Palette Toggle -->
+      <button class="btn btn-outline btn-sm cbt-mobile-palette-btn" style="margin:0 16px 16px;display:none" onclick="toggleMobilePalette()">
+        📋 Question Palette
+      </button>
+    </div>
+
+    <!-- Palette -->
+    <div class="cbt-palette-area" id="cbt-palette">
+      <div style="font-size:13px;font-weight:700;color:var(--text-muted);margin-bottom:12px;text-transform:uppercase;letter-spacing:0.5px">Question Palette</div>
+      <div class="palette-legend">
+        <div class="palette-legend-item"><div class="pal-dot" style="background:var(--primary)"></div> उत्तर दिले</div>
+        <div class="palette-legend-item"><div class="pal-dot" style="background:#7c3aed"></div> Review</div>
+        <div class="palette-legend-item"><div class="pal-dot" style="background:white;border:1.5px solid var(--border)"></div> न सोडवलेला</div>
+      </div>
+      <div class="palette-grid" id="palette-grid"></div>
+      <div class="divider"></div>
+      <div style="font-size:13px;color:var(--text-muted)">
+        <div class="flex-between mb-8"><span>उत्तर दिले:</span><strong id="pal-answered">0</strong></div>
+        <div class="flex-between mb-8"><span>न सोडवलेले:</span><strong id="pal-unanswered">0</strong></div>
+        <div class="flex-between"><span>Review:</span><strong id="pal-marked">0</strong></div>
+      </div>
+      <button class="btn btn-danger btn-full mt-16" onclick="showSubmitConfirm()">जमा करा</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: RESULT
+════════════════════════════════════ -->
+<div id="page-result" class="page">
+  <nav class="navbar">
+    <span class="nav-title" style="font-size:17px;font-weight:700;color:var(--primary-dark)">📊 निकाल</span>
+    <div class="nav-actions">
+      <button class="btn btn-primary btn-sm" onclick="showPage('dashboard');showDashTab('tests')">आणखी चाचण्या द्या</button>
+    </div>
+  </nav>
+
+  <!-- Score Hero -->
+  <div class="result-hero">
+    <div id="result-grade-icon" style="font-size:48px;margin-bottom:8px">🏆</div>
+    <div class="result-score" id="result-score">0</div>
+    <div class="result-total" id="result-total">/ 0</div>
+    <div class="result-grade" id="result-grade">--</div>
+    <div class="result-stats-grid">
+      <div class="result-stat"><div class="result-stat-num" id="rs-correct">0</div><div class="result-stat-label">बरोबर</div></div>
+      <div class="result-stat"><div class="result-stat-num" id="rs-wrong">0</div><div class="result-stat-label">चुकीचे</div></div>
+      <div class="result-stat"><div class="result-stat-num" id="rs-skipped">0</div><div class="result-stat-label">सोडलेले</div></div>
+      <div class="result-stat"><div class="result-stat-num" id="rs-accuracy">0%</div><div class="result-stat-label">Accuracy</div></div>
+    </div>
+  </div>
+
+  <!-- Detailed Analysis -->
+  <div class="section-sm container">
+    <div class="grid-2">
+
+      <!-- Performance Stats -->
+      <div class="card">
+        <div class="card-body">
+          <h3 style="font-size:16px;font-weight:700;margin-bottom:16px">📈 कामगिरी सारांश</h3>
+          <div class="flex-between mb-8">
+            <span class="text-muted text-sm">Rank</span>
+            <strong id="res-rank">#--</strong>
+          </div>
+          <div class="flex-between mb-8">
+            <span class="text-muted text-sm">Percentile</span>
+            <strong id="res-percentile">--%</strong>
+          </div>
+          <div class="flex-between mb-8">
+            <span class="text-muted text-sm">वेळ घेतला</span>
+            <strong id="res-time">--</strong>
+          </div>
+          <div class="flex-between mb-8">
+            <span class="text-muted text-sm">Negative Marks</span>
+            <strong id="res-negative" style="color:var(--danger)">-0</strong>
+          </div>
+          <div class="flex-between">
+            <span class="text-muted text-sm">Net Score</span>
+            <strong id="res-net" style="color:var(--primary)">--</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subject Analysis -->
+      <div class="card">
+        <div class="card-body">
+          <h3 style="font-size:16px;font-weight:700;margin-bottom:16px">📚 Subject-wise Analysis</h3>
+          <div id="subject-analysis-bars"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Question Review -->
+    <div class="card mt-16">
+      <div class="card-body">
+        <div class="flex-between mb-16">
+          <h3 style="font-size:16px;font-weight:700">📋 प्रश्न पुनरावलोकन</h3>
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-sm badge-success" style="border-radius:20px" onclick="filterReview('all')">सर्व</button>
+            <button class="btn btn-sm badge-danger" style="border-radius:20px" onclick="filterReview('wrong')">चुकीचे</button>
+            <button class="btn btn-sm badge-warning" style="border-radius:20px" onclick="filterReview('skipped')">सोडलेले</button>
+          </div>
+        </div>
+        <div id="question-review-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: PAYMENT
+════════════════════════════════════ -->
+<div id="page-payment" class="page">
+  <nav class="navbar">
+    <span class="nav-title" style="font-size:17px;font-weight:700;color:var(--primary-dark)">💳 पेमेंट</span>
+    <button class="btn btn-ghost btn-sm" onclick="showPage('dashboard')">← परत</button>
+  </nav>
+  <div class="container section-sm" style="max-width:520px">
+    <div class="card">
+      <div class="card-body">
+        <h2 style="font-size:20px;font-weight:700;margin-bottom:8px" id="payment-plan-title">योजना</h2>
+        <div class="alert alert-info mb-16">
+          <strong>📱 UPI पेमेंट करा</strong><br>
+          खाली दिलेल्या QR Code किंवा UPI ID वापरून पेमेंट करा. पेमेंट झाल्यावर UTR नंबर द्या.
+        </div>
+        <div class="qr-box">
+          <div class="qr-placeholder" id="qr-code-display">
+            <!-- QR Code would be uploaded by admin -->
+            <div style="text-align:center">
+              <div style="font-size:40px;margin-bottom:8px">📱</div>
+              <div style="font-size:12px">QR Code<br>येथे असेल</div>
+            </div>
+          </div>
+          <div class="upi-id" id="upi-id-display">pariksha.mitra@upi</div>
+          <div style="font-size:20px;font-weight:800;color:var(--primary)" id="payment-amount">₹--</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">UTR नंबर (Transaction ID)</label>
+          <input type="text" class="form-input" id="utr-input" placeholder="UTR / Transaction Reference Number">
+          <div class="form-hint">पेमेंट झाल्यावर मिळालेला UTR / Ref Number टाका</div>
+        </div>
+        <button class="btn btn-primary btn-full btn-lg" onclick="submitPayment()">✅ पेमेंट जमा करा</button>
+        <div id="payment-success-msg" class="alert alert-success mt-16 hidden">
+          ✅ <strong>पेमेंट यशस्वीरित्या प्राप्त झाले!</strong><br>
+          तुमचे पेमेंट verify होत आहे. 15 मिनिटांत Test Series activate होईल.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: ADMIN
+════════════════════════════════════ -->
+<div id="page-admin" class="page">
+  <div class="admin-header">
+    <div>
+      <div style="font-size:16px;font-weight:700">🛡 Admin Panel</div>
+      <div style="font-size:12px;opacity:0.6">परीक्षामित्र</div>
+    </div>
+    <button class="btn btn-sm" style="background:rgba(255,255,255,0.15);color:white;border:1px solid rgba(255,255,255,0.3)" onclick="logout()">Logout</button>
+  </div>
+
+  <div class="layout-with-sidebar">
+    <!-- Admin Sidebar -->
+    <div class="sidebar admin-sidebar" style="background:#1e293b">
+      <div class="admin-sidebar-label">Dashboard</div>
+      <div class="sidebar-nav-item active" onclick="showAdminTab('overview')">
+        <span class="sidebar-icon">📊</span> Overview
+      </div>
+      <div class="admin-sidebar-label">Management</div>
+      <div class="sidebar-nav-item" onclick="showAdminTab('users')">
+        <span class="sidebar-icon">👥</span> Users
+      </div>
+      <div class="sidebar-nav-item" onclick="showAdminTab('payments')">
+        <span class="sidebar-icon">💳</span> Payments
+      </div>
+      <div class="sidebar-nav-item" onclick="showAdminTab('tests')">
+        <span class="sidebar-icon">📝</span> Tests
+      </div>
+      <div class="sidebar-nav-item" onclick="showAdminTab('questions')">
+        <span class="sidebar-icon">❓</span> Questions
+      </div>
+      <div class="sidebar-nav-item" onclick="showAdminTab('offers')">
+        <span class="sidebar-icon">🎁</span> Offers / Plans
+      </div>
+      <div class="admin-sidebar-label">Settings</div>
+      <div class="sidebar-nav-item" onclick="showAdminTab('settings')">
+        <span class="sidebar-icon">⚙️</span> Settings
+      </div>
+    </div>
+
+    <div class="main-content">
+
+      <!-- OVERVIEW -->
+      <div id="admin-overview" class="tab-pane active">
+        <h1 style="font-size:22px;font-weight:800;margin-bottom:24px">Admin Dashboard</h1>
+        <div class="grid-4 mb-24">
+          <div class="stat-card"><div class="stat-icon blue">👥</div><div><div class="stat-value" id="a-total-users">1,247</div><div class="stat-label">Total Users</div></div></div>
+          <div class="stat-card"><div class="stat-icon green">💰</div><div><div class="stat-value" id="a-revenue">₹48,500</div><div class="stat-label">Total Revenue</div></div></div>
+          <div class="stat-card"><div class="stat-icon amber">⏳</div><div><div class="stat-value" id="a-pending">8</div><div class="stat-label">Pending Payments</div></div></div>
+          <div class="stat-card"><div class="stat-icon red">📝</div><div><div class="stat-value" id="a-tests">3,892</div><div class="stat-label">Tests Attempted</div></div></div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-body">
+              <h3 style="font-weight:700;margin-bottom:14px">📈 Recent Activity</h3>
+              <div id="admin-activity-list"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <h3 style="font-weight:700;margin-bottom:14px">⚡ Quick Actions</h3>
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <button class="btn btn-outline btn-full" onclick="showAdminTab('payments')">💳 Verify Pending Payments (8)</button>
+                <button class="btn btn-outline btn-full" onclick="showAdminTab('questions')">📤 Upload CSV Questions</button>
+                <button class="btn btn-outline btn-full" onclick="showAdminTab('offers')">🎁 Manage Offers</button>
+                <button class="btn btn-outline btn-full" onclick="showAdminTab('users')">👥 Manage Users</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- USERS -->
+      <div id="admin-users" class="tab-pane">
+        <div class="flex-between mb-24">
+          <h1 style="font-size:22px;font-weight:800">👥 User Management</h1>
+          <input type="text" class="form-input" style="max-width:240px" placeholder="🔍 शोधा..." oninput="filterUsers(this.value)">
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>नाव</th><th>मोबाईल</th><th>जिल्हा</th><th>Status</th><th>Tests</th><th>Actions</th></tr></thead>
+              <tbody id="admin-users-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAYMENTS -->
+      <div id="admin-payments" class="tab-pane">
+        <h1 style="font-size:22px;font-weight:800;margin-bottom:24px">💳 Payment Verification</h1>
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchPaymentsTab('pending')">Pending</button>
+          <button class="tab-btn" onclick="switchPaymentsTab('approved')">Approved</button>
+          <button class="tab-btn" onclick="switchPaymentsTab('rejected')">Rejected</button>
+        </div>
+        <div id="admin-pending-payments"></div>
+        <div id="admin-approved-payments" class="hidden"></div>
+        <div id="admin-rejected-payments" class="hidden"></div>
+      </div>
+
+      <!-- TESTS -->
+      <div id="admin-tests" class="tab-pane">
+        <div class="flex-between mb-24">
+          <h1 style="font-size:22px;font-weight:800">📝 Test Management</h1>
+          <button class="btn btn-primary" onclick="openCreateTestModal()">+ नवीन Test तयार करा</button>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Test नाव</th><th>श्रेणी</th><th>प्रश्न</th><th>वेळ</th><th>Type</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="admin-tests-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUESTIONS / CSV UPLOAD -->
+      <div id="admin-questions" class="tab-pane">
+        <h1 style="font-size:22px;font-weight:800;margin-bottom:24px">📤 CSV Upload / Questions</h1>
+        <div class="grid-2 mb-24">
+          <div class="card">
+            <div class="card-body">
+              <h3 style="font-weight:700;margin-bottom:12px">CSV Upload</h3>
+              <div class="form-group">
+                <label class="form-label">Test निवडा</label>
+                <select class="form-select" id="csv-test-select">
+                  <option>पोलीस भरती Mock Test 1</option>
+                  <option>तलाठी Mock Test 1</option>
+                </select>
+              </div>
+              <div class="csv-drop" onclick="document.getElementById('csv-file-input').click()">
+                <div class="csv-drop-icon">📄</div>
+                <div class="csv-drop-text">CSV File येथे टाका किंवा Click करा</div>
+                <div class="csv-drop-sub">Format: question_id, question, option_a, option_b, option_c, option_d, correct_answer, marks, negative_marks, subject, explanation</div>
+                <input type="file" id="csv-file-input" accept=".csv" class="hidden" onchange="handleCSVUpload(this)">
+              </div>
+              <button class="btn btn-primary btn-full mt-12" onclick="uploadCSV()">📤 Upload करा</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <h3 style="font-weight:700;margin-bottom:12px">CSV Format उदाहरण</h3>
+              <div style="background:#0f172a;color:#a3e635;padding:12px;border-radius:var(--radius-sm);font-family:monospace;font-size:11px;overflow-x:auto;white-space:pre">question_id,question,option_a,option_b,option_c,option_d,correct_answer,marks,negative_marks,subject,explanation
+1,भारताची राजधानी?,मुंबई,दिल्ली,पुणे,नागपूर,B,1,0.25,Polity,दिल्ली ही भारताची राजधानी
+2,महाराष्ट्राचे मुख्यमंत्री?,देवेंद्र फडणवीस,उद्धव ठाकरे,एकनाथ शिंदे,नितीन गडकरी,A,1,0.25,Current Affairs,...</div>
+              <button class="btn btn-ghost btn-sm mt-12" onclick="downloadSampleCSV()">⬇️ Sample CSV Download करा</button>
+            </div>
+          </div>
+        </div>
+        <!-- Preview -->
+        <div class="card hidden" id="csv-preview-card">
+          <div class="card-body">
+            <h3 style="font-weight:700;margin-bottom:12px" id="csv-preview-title">Preview</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>#</th><th>प्रश्न</th><th>A</th><th>B</th><th>C</th><th>D</th><th>Ans</th><th>Subject</th></tr></thead>
+                <tbody id="csv-preview-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OFFERS -->
+      <div id="admin-offers" class="tab-pane">
+        <div class="flex-between mb-24">
+          <h1 style="font-size:22px;font-weight:800">🎁 Offers / Plans</h1>
+          <button class="btn btn-primary" onclick="openAddOfferModal()">+ नवीन Plan जोडा</button>
+        </div>
+        <div class="grid-3" id="admin-offers-grid"></div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div id="admin-settings" class="tab-pane">
+        <h1 style="font-size:22px;font-weight:800;margin-bottom:24px">⚙️ Platform Settings</h1>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-body">
+              <h3 style="font-weight:700;margin-bottom:16px">📱 Payment Settings</h3>
+              <div class="form-group">
+                <label class="form-label">UPI ID</label>
+                <input type="text" class="form-input" id="settings-upi" value="pariksha.mitra@upi">
+              </div>
+              <div class="form-group">
+                <label class="form-label">QR Code Image URL</label>
+                <input type="text" class="form-input" id="settings-qr" placeholder="QR Code image URL">
+              </div>
+              <button class="btn btn-primary" onclick="savePaymentSettings()">जतन करा</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <h3 style="font-weight:700;margin-bottom:16px">🏠 Platform Settings</h3>
+              <div class="form-group">
+                <label class="form-label">Platform नाव</label>
+                <input type="text" class="form-input" value="परीक्षामित्र">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Contact Email</label>
+                <input type="email" class="form-input" value="pariksha.mitra@gmail.com">
+              </div>
+              <button class="btn btn-primary" onclick="showToast('Settings saved!','success')">जतन करा</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     MODALS
+════════════════════════════════════ -->
+
+<!-- Submit Confirm Modal -->
+<div class="modal-overlay" id="submit-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title">⚠️ चाचणी जमा करायची का?</h2>
+      <button class="modal-close" onclick="closeModal('submit-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="submit-summary" class="alert alert-warning mb-16"></div>
+      <p style="font-size:14px;color:var(--text-muted);margin-bottom:20px">एकदा जमा केल्यानंतर उत्तरे बदलता येणार नाहीत.</p>
+      <div style="display:flex;gap:10px">
+        <button class="btn btn-ghost btn-full" onclick="closeModal('submit-modal')">रद्द करा</button>
+        <button class="btn btn-primary btn-full" onclick="submitTest()">✅ जमा करा</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Offer Modal -->
+<div class="modal-overlay" id="add-offer-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="offer-modal-title">नवीन Plan जोडा</h2>
+      <button class="modal-close" onclick="closeModal('add-offer-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Plan नाव</label>
+        <input type="text" class="form-input" id="offer-name" placeholder="e.g. Starter Pack">
+      </div>
+      <div class="form-group">
+        <label class="form-label">किंमत (₹)</label>
+        <input type="number" class="form-input" id="offer-price" placeholder="e.g. 100">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tests ची संख्या</label>
+        <input type="number" class="form-input" id="offer-tests" placeholder="e.g. 10">
+      </div>
+      <div class="form-group">
+        <label class="form-label">वैधता (दिवस)</label>
+        <input type="number" class="form-input" id="offer-validity" placeholder="e.g. 30">
+      </div>
+      <div class="form-group">
+        <label class="form-label">वर्णन</label>
+        <input type="text" class="form-input" id="offer-desc" placeholder="e.g. सर्व categories साठी">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Popular?</label>
+        <select class="form-select" id="offer-popular">
+          <option value="false">नाही</option>
+          <option value="true">होय</option>
+        </select>
+      </div>
+      <input type="hidden" id="offer-edit-index" value="-1">
+      <button class="btn btn-primary btn-full" onclick="saveOffer()">Plan जतन करा</button>
+    </div>
+  </div>
+</div>
+
+<!-- Create Test Modal -->
+<div class="modal-overlay" id="create-test-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title">नवीन Test तयार करा</h2>
+      <button class="modal-close" onclick="closeModal('create-test-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Test नाव</label>
+        <input type="text" class="form-input" id="new-test-name" placeholder="e.g. पोलीस भरती Mock Test 5">
+      </div>
+      <div class="form-group">
+        <label class="form-label">श्रेणी</label>
+        <select class="form-select" id="new-test-cat">
+          <option value="police">पोलीस भरती</option>
+          <option value="talathi">तलाठी भरती</option>
+          <option value="gramsevak">ग्रामसेवक</option>
+          <option value="arogya">आरोग्य सेवक</option>
+        </select>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">वेळ (मिनिटे)</label>
+          <input type="number" class="form-input" id="new-test-time" value="60">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Type</label>
+          <select class="form-select" id="new-test-type">
+            <option value="free">मोफत</option>
+            <option value="paid">Paid</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">Negative Marking</label>
+          <select class="form-select" id="new-test-neg">
+            <option value="true">होय</option>
+            <option value="false">नाही</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Shuffle Questions</label>
+          <select class="form-select" id="new-test-shuffle">
+            <option value="true">होय</option>
+            <option value="false">नाही</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="createTest()">Test तयार करा</button>
+    </div>
+  </div>
+</div>
+
+<!-- Payment Verify Modal -->
+<div class="modal-overlay" id="payment-verify-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="verify-modal-title">Payment Verify</h2>
+      <button class="modal-close" onclick="closeModal('payment-verify-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="verify-payment-details"></div>
+      <div style="display:flex;gap:10px;margin-top:20px">
+        <button class="btn btn-danger btn-full" id="reject-payment-btn">❌ Reject</button>
+        <button class="btn btn-success btn-full" id="approve-payment-btn">✅ Approve</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+// GOOGLE APPS SCRIPT API
+// ▼▼▼ फक्त हा URL बदला — GAS deploy केल्यावर ▼▼▼
+// ══════════════════════════════════════════════════════════════
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbwXM5wPL0gnaMtBgWfFjqjNfzhhhaD0RxlF7YAaNs97vcaSD1TeBLDwwz_bGp30Bla2yA/exec';
+// उदा: 'https://script.google.com/macros/s/AKfycb.../exec'
+
+const isAPI = () => GAS_URL && GAS_URL !== 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL';
+
+async function gasGet(action, params = {}) {
+  if (!isAPI()) return null;
+  try {
+    const url = new URL(GAS_URL);
+    url.searchParams.set('action', action);
+    Object.entries(params).forEach(([k,v]) => url.searchParams.set(k, v));
+    const r = await fetch(url.toString()); return await r.json();
+  } catch(e) { console.warn('API GET fail:', e); return null; }
+}
+
+async function gasPost(action, body = {}) {
+  if (!isAPI()) return null;
+  try {
+    const r = await fetch(GAS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action, ...body })
+    });
+    const text = await r.text();
+    try { return JSON.parse(text); }
+    catch(_) {
+      console.error('GAS non-JSON:', text.substring(0,300));
+      return { success:false, error:'Server error - check GAS deployment. Open browser console for details.' };
+    }
+  } catch(e) {
+    console.error('API POST fail:', e);
+    return { success:false, error:'Network error: ' + e.message };
+  }
+}
+
+// ══════════════════════════════════
+// SESSION (localStorage)
+// ══════════════════════════════════
+function saveSession(u) { try { localStorage.setItem('pm_user', JSON.stringify(u)); } catch(_){} }
+function loadSession()  { try { return JSON.parse(localStorage.getItem('pm_user')||'null'); } catch(_){ return null; } }
+function clearSession() { try { localStorage.removeItem('pm_user'); } catch(_){} }
+
+// ══════════════════════════════════
+// DATA STORE
+// ══════════════════════════════════
+const DB = {
+  users: [],
+  admin: { username:'admin', password:'admin123' },
+  plans: [
+    { id:1, name:'Starter Pack', price:100, tests:10,  validity:30, desc:'सर्व श्रेणींसाठी 10 Tests',         popular:false, features:['10 Mock Tests','सर्व श्रेणी','Result Analysis','Leaderboard'] },
+    { id:2, name:'Pro Pack',     price:199, tests:25,  validity:60, desc:'Most Popular! 25 Tests सर्व श्रेणी', popular:true,  features:['25 Mock Tests','सर्व श्रेणी','Detailed Analysis','Rank & Percentile','Subject Analysis','Priority Support'] },
+    { id:3, name:'Unlimited',    price:349, tests:999, validity:90, desc:'3 महिने Unlimited access',            popular:false, features:['Unlimited Tests','सर्व श्रेणी','Full Analytics','Leaderboard','Current Affairs','Monthly Updates'] },
+  ],
+  tests: {
+    police:    [
+      { id:'p1', name:'पोलीस भरती Mock Test 1', questions:30, time:60, type:'free',  status:'active', negMarking:true,  shuffle:true },
+      { id:'p2', name:'पोलीस भरती Mock Test 2', questions:50, time:90, type:'paid',  status:'active', negMarking:true,  shuffle:true },
+      { id:'p3', name:'पोलीस भरती Mock Test 3', questions:50, time:90, type:'paid',  status:'active', negMarking:true,  shuffle:true },
+      { id:'p4', name:'GK Special Test',         questions:40, time:60, type:'paid',  status:'active', negMarking:false, shuffle:true },
+    ],
+    talathi:   [
+      { id:'t1', name:'तलाठी भरती Mock Test 1', questions:30, time:60, type:'free',  status:'active', negMarking:true,  shuffle:true },
+      { id:'t2', name:'तलाठी भरती Mock Test 2', questions:50, time:90, type:'paid',  status:'active', negMarking:true,  shuffle:true },
+    ],
+    gramsevak: [
+      { id:'g1', name:'ग्रामसेवक Mock Test 1',  questions:30, time:60, type:'free',  status:'active', negMarking:false, shuffle:true },
+    ],
+    arogya:    [
+      { id:'a1', name:'आरोग्य सेवक Mock Test 1',questions:30, time:60, type:'free',  status:'active', negMarking:false, shuffle:true },
+    ]
+  },
+  sampleQuestions: [
+    { id:1,  question:'भारताची राजधानी कोणती आहे?',              options:['मुंबई','दिल्ली','पुणे','नागपूर'],                                   correct:1, marks:1, negMarks:0.25, subject:'Polity',         explanation:'दिल्ली ही भारताची राजधानी आहे.' },
+    { id:2,  question:'महाराष्ट्र राज्याची स्थापना कधी झाली?',    options:['1 मे 1960','15 ऑगस्ट 1947','26 जानेवारी 1950','1 जानेवारी 1965'], correct:0, marks:1, negMarks:0.25, subject:'Maharashtra GK', explanation:'महाराष्ट्र राज्याची स्थापना 1 मे 1960 रोजी झाली.' },
+    { id:3,  question:'भारतातील सर्वोच्च न्यायालय कुठे आहे?',     options:['मुंबई','चेन्नई','दिल्ली','हैदराबाद'],                              correct:2, marks:1, negMarks:0.25, subject:'Polity',         explanation:'भारताचे सर्वोच्च न्यायालय नवी दिल्ली येथे आहे.' },
+    { id:4,  question:'पुण्याचे टोपणनाव काय आहे?',                 options:['गेटवे ऑफ इंडिया','क्वीन ऑफ डेक्कन','पिंक सिटी','गोल्डन सिटी'],  correct:1, marks:1, negMarks:0.25, subject:'Maharashtra GK', explanation:'पुण्याला "क्वीन ऑफ डेक्कन" असे म्हणतात.' },
+    { id:5,  question:'भारतीय संविधानाचे जनक कोण?',                options:['जवाहरलाल नेहरू','महात्मा गांधी','डॉ. बाबासाहेब आंबेडकर','सरदार पटेल'], correct:2, marks:1, negMarks:0.25, subject:'Polity',         explanation:'डॉ. बाबासाहेब आंबेडकर यांना भारतीय संविधानाचे जनक म्हटले जाते.' },
+    { id:6,  question:'सह्याद्री पर्वत महाराष्ट्राच्या कोणत्या दिशेला आहे?', options:['पूर्व','पश्चिम','उत्तर','दक्षिण'],                      correct:1, marks:1, negMarks:0.25, subject:'Geography',      explanation:'सह्याद्री (पश्चिम घाट) महाराष्ट्राच्या पश्चिम बाजूला आहे.' },
+    { id:7,  question:'भारतातील सर्वात मोठी नदी कोणती?',           options:['गंगा','यमुना','नर्मदा','गोदावरी'],                                 correct:0, marks:1, negMarks:0.25, subject:'Geography',      explanation:'गंगा नदी भारतातील सर्वात मोठी नदी आहे.' },
+    { id:8,  question:'भारताचे राष्ट्रीय पक्षी कोणता?',            options:['चिमणी','मोर','कोकीळ','गरुड'],                                      correct:1, marks:1, negMarks:0.25, subject:'General Knowledge', explanation:'मोर हा भारताचा राष्ट्रीय पक्षी आहे.' },
+    { id:9,  question:'पोलीस दलाचे प्रमुख कोणाला म्हणतात?',       options:['DCP','SP','Commissioner','IG'],                                     correct:2, marks:1, negMarks:0.25, subject:'Police GK',      explanation:'Police Commissioner हे महानगर पोलीस दलाचे प्रमुख असतात.' },
+    { id:10, question:'महाराष्ट्राचे राज्यपाल कोण नियुक्त करतात?', options:['मुख्यमंत्री','राष्ट्रपती','प्रधानमंत्री','लोकसभा अध्यक्ष'],    correct:1, marks:1, negMarks:0.25, subject:'Polity',         explanation:'भारताचे राष्ट्रपती राज्यपालांची नियुक्ती करतात.' },
+    { id:11, question:'गोदावरी नदी कोठे उगम पावते?',               options:['महाबळेश्वर','त्र्यंबकेश्वर','भीमाशंकर','नाशिक शहर'],            correct:1, marks:1, negMarks:0.25, subject:'Geography',      explanation:'गोदावरी नदी त्र्यंबकेश्वर, नाशिक येथे उगम पावते.' },
+    { id:12, question:'भारतातील सर्वात मोठे राज्य (क्षेत्रफळाने) कोणते?', options:['महाराष्ट्र','उत्तर प्रदेश','राजस्थान','मध्य प्रदेश'],      correct:2, marks:1, negMarks:0.25, subject:'Geography',      explanation:'राजस्थान हे क्षेत्रफळाने सर्वात मोठे राज्य आहे.' },
+    { id:13, question:'"विद्यार्थी" या शब्दाचा अर्थ काय?',          options:['शिक्षक','अभ्यास करणारा','विद्यालय','ज्ञान'],                      correct:1, marks:1, negMarks:0.25, subject:'Marathi',        explanation:'"विद्यार्थी" म्हणजे विद्यासाठी प्रयत्न करणारा.' },
+    { id:14, question:'२ × ३ + ४ × ५ = ?',                          options:['२६','५०','३०','२०'],                                               correct:0, marks:1, negMarks:0.25, subject:'Mathematics',    explanation:'BODMAS नुसार: (2×3)+(4×5) = 6+20 = 26.' },
+    { id:15, question:'प्रकाशाचा वेग किती आहे?',                   options:['2×10⁸ m/s','3×10⁸ m/s','4×10⁸ m/s','1×10⁸ m/s'],                  correct:1, marks:1, negMarks:0.25, subject:'Science',        explanation:'प्रकाशाचा वेग 3×10⁸ m/s आहे.' },
+  ],
+  payments: [
+
+
+  ],
+  results: [],
+  settings: { upiId:'pariksha.mitra@upi', qrUrl:'' }
+};
+
+// ══════════════════════════════════
+// APP STATE
+// ══════════════════════════════════
+let currentUser = null;
+let isAdmin = false;
+let currentExamCat = 'police';
+let cbtState = { questions:[], currentIndex:0, answers:{}, marked:{}, timer:null, timeLeft:3600, testId:null, testName:'', startTime:null, submitted:false };
+
+// ══════════════════════════════════
+// PAGE ROUTING
+// ══════════════════════════════════
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const el = document.getElementById('page-'+page);
+  if (el) el.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ══════════════════════════════════
+// LANDING
+// ══════════════════════════════════
+function renderLandingPricing() {
+  ['landing-pricing','dashboard-pricing'].forEach(gId => {
+    const g = document.getElementById(gId);
+    if (!g) return;
+    g.innerHTML = DB.plans.map((p,i) => `
+      <div class="pricing-card ${p.popular?'popular':''}">
+        ${p.popular ? '<div class="popular-badge">⭐ सर्वाधिक लोकप्रिय</div>' : ''}
+        <div class="pricing-name">${p.name}</div>
+        <div class="pricing-price"><sub>₹</sub>${p.price}</div>
+        <div class="pricing-desc">${p.desc}</div>
+        <ul class="pricing-features">${p.features.map(f=>`<li>${f}</li>`).join('')}</ul>
+        <button class="btn btn-${p.popular?'primary':'outline'} btn-full" onclick="buyPlan(${i})">
+          ${gId==='landing-pricing'?'सुरू करा':'खरेदी करा'}
+        </button>
+      </div>`).join('');
+  });
+}
+
+function buyPlan(idx) {
+  if (!currentUser) { showPage('auth'); return; }
+  const plan = DB.plans[idx];
+  window._selectedPlan = plan;
+  showPage('payment');
+  document.getElementById('payment-plan-title').textContent = `${plan.name} — ₹${plan.price}`;
+  document.getElementById('payment-amount').textContent = `₹${plan.price}`;
+  document.getElementById('upi-id-display').textContent = DB.settings.upiId;
+  document.getElementById('utr-input').value = '';
+  document.getElementById('payment-success-msg').classList.add('hidden');
+}
+
+// ══════════════════════════════════
+// AUTH
+// ══════════════════════════════════
+function switchAuthTab(tab) {
+  document.querySelectorAll('.auth-tab-btn').forEach((b,i) => {
+    b.classList.toggle('active', (i===0&&tab==='login')||(i===1&&tab==='register'));
+  });
+  document.getElementById('auth-login-form').classList.toggle('hidden', tab!=='login');
+  document.getElementById('auth-register-form').classList.toggle('hidden', tab!=='register');
+}
+
+async function doLogin() {
+  const mobile   = document.getElementById('login-mobile').value.trim();
+  const password = document.getElementById('login-password').value.trim();
+  if (!mobile || !password) { showToast('मोबाईल आणि पासवर्ड टाका','danger'); return; }
+
+  // Admin login — verified via GAS Config Sheet (not hardcoded)
+  if (mobile === 'admin') {
+    if (isAPI()) {
+      const res = await gasPost('adminLogin', { username: mobile, password });
+      if (res && res.success) {
+        isAdmin = true;
+        currentUser = { name: 'Admin', mobile: 'admin' };
+        saveSession({ ...currentUser, isAdmin: true });
+        await loadAdminPanel(); showPage('admin');
+        showToast('Admin login successful!', 'success');
+      } else {
+        showToast((res && res.error) ? res.error : 'Incorrect admin password', 'danger');
+      }
+      return;
+    } else {
+      // API not configured — use DB.admin fallback only for demo
+      if (password === DB.admin.password) {
+        isAdmin = true;
+        currentUser = { name: 'Admin', mobile: 'admin' };
+        saveSession({ ...currentUser, isAdmin: true });
+        await loadAdminPanel(); showPage('admin');
+        showToast('Admin login (Demo mode)', 'success');
+      } else {
+        showToast('Incorrect admin password', 'danger');
+      }
+      return;
+    }
+  }
+
+  showToast('लॉगिन होत आहे...','');
+
+  if (isAPI()) {
+    const res = await gasPost('login',{mobile,password});
+    if (res?.success) {
+      // Normalize: GAS returns user_id, frontend uses id
+      const u = res.user;
+      currentUser = { id: u.user_id, user_id: u.user_id, name: u.name, mobile: u.mobile,
+        district: u.district, exam_type: u.exam_type, plan: u.plan,
+        plan_expiry: u.plan_expiry, testsAttempted: u.tests_attempted,
+        subscription: (u.plan && u.plan !== 'free') ? { plan: u.plan, expiry: u.plan_expiry, testsLeft: u.tests_left || 0 } : null
+      };
+      isAdmin=false; saveSession(currentUser);
+      loadDashboard(); showPage('dashboard');
+      showToast(`स्वागत आहे, ${currentUser.name}! 🙏`,'success'); return;
+    }
+    if (res?.error) { showToast(res.error,'danger'); return; }
+  }
+
+  const user = DB.users.find(u => u.mobile===mobile && u.password===password);
+  if (!user) { showToast('चुकीचे mobile number किंवा password','danger'); return; }
+  if (!user.active) { showToast('खाते निष्क्रिय आहे. Admin शी संपर्क करा.','danger'); return; }
+  currentUser=user; isAdmin=false; saveSession(currentUser);
+  loadDashboard(); showPage('dashboard');
+  showToast(`स्वागत आहे, ${user.name}! 🙏`,'success');
+}
+
+function doAdminLogin() {
+  // Switch to login tab if not already there
+  switchAuthTab('login');
+  // Fill admin username
+  document.getElementById('login-mobile').value = 'admin';
+  // Focus password field so user just types password and hits Enter
+  document.getElementById('login-password').value = '';
+  document.getElementById('login-password').focus();
+  showToast('Mobile मध्ये "admin" भरले — आता password टाका आणि Login करा', 'success');
+}
+
+async function doRegister() {
+  const name     = document.getElementById('reg-name').value.trim();
+  const mobile   = document.getElementById('reg-mobile').value.trim();
+  const password = document.getElementById('reg-password').value.trim();
+  const district = document.getElementById('reg-district').value;
+  if (!name||!mobile||!password||!district) { showToast('सर्व माहिती भरा','danger'); return; }
+  if (mobile.length!==10) { showToast('10 अंकी मोबाईल नंबर टाका','danger'); return; }
+
+  showToast('नोंदणी होत आहे...','');
+
+  if (isAPI()) {
+    const res = await gasPost('register',{name,mobile,password,district});
+    if (res?.success) {
+      const u = res.user;
+      currentUser = { id: u.user_id, user_id: u.user_id, name: u.name, mobile: u.mobile,
+        district: u.district, exam_type: u.exam_type, plan: u.plan || 'free',
+        plan_expiry: '', testsAttempted: 0, subscription: null
+      };
+      isAdmin=false; saveSession(currentUser);
+      loadDashboard(); showPage('dashboard');
+      showToast(`नोंदणी यशस्वी! स्वागत आहे, ${name}! 🎉`,'success'); return;
+    }
+    if (res?.error) { showToast(res.error,'danger'); return; }
+  }
+
+  if (DB.users.find(u=>u.mobile===mobile)) { showToast('हा मोबाईल नंबर आधीच नोंदणीकृत आहे','danger'); return; }
+  const newUser={id:DB.users.length+1,name,mobile,password,district,active:true,testsAttempted:0,subscription:null};
+  DB.users.push(newUser); currentUser=newUser; isAdmin=false; saveSession(currentUser);
+  loadDashboard(); showPage('dashboard');
+  showToast(`नोंदणी यशस्वी! स्वागत आहे, ${name}! 🎉`,'success');
+}
+
+function logout() {
+  currentUser=null; isAdmin=false; clearSession();
+  showPage('landing');
+  showToast('लॉगआउट यशस्वी','success');
+}
+
+// ══════════════════════════════════
+// DASHBOARD
+// ══════════════════════════════════
+async function loadDashboard() {
+  if (!currentUser) return;
+  const q = id => document.getElementById(id);
+  q('welcome-name').textContent=`नमस्कार, ${currentUser.name}! 👋`;
+  q('user-greeting').textContent=currentUser.name;
+  q('user-greeting').style.display='';
+  q('profile-name').textContent=currentUser.name;
+  q('profile-mobile').textContent='+91 '+currentUser.mobile;
+  q('profile-avatar').textContent=currentUser.name.charAt(0);
+  q('profile-name-input').value=currentUser.name;
+  q('profile-mobile-input').value=currentUser.mobile;
+  q('profile-district-input').value=currentUser.district||'';
+
+  // Fetch real stats from GAS
+  const uid = currentUser.user_id || currentUser.id;
+  let userResults = [];
+  if (isAPI() && uid) {
+    const statsRes = await gasGet('getUserStats', { user_id: uid });
+    if (statsRes?.success) {
+      const s = statsRes.stats;
+      q('stat-total').textContent = s.tests_attempted || 0;
+      q('stat-avg').textContent   = (s.avg_score || 0) + '%';
+      q('stat-streak').textContent = s.streak || currentUser.streak || 0;
+      userResults = statsRes.results || [];
+    } else {
+      q('stat-total').textContent = currentUser.testsAttempted || 0;
+      q('stat-avg').textContent   = '0%';
+      q('stat-streak').textContent = currentUser.streak || 0;
+    }
+  } else {
+    q('stat-total').textContent = currentUser.testsAttempted || 0;
+    q('stat-avg').textContent   = '0%';
+    q('stat-streak').textContent = currentUser.streak || 0;
+  }
+
+  // Subscription
+  const sub = currentUser.subscription;
+  if (sub && sub.plan && sub.plan !== 'free') {
+    q('sub-banner').classList.remove('hidden');
+    q('active-sub-badge').classList.remove('hidden');
+    q('sub-expiry').textContent='Valid till: '+(sub.expiry||sub.plan_expiry||'');
+    q('sub-tests-left').textContent=`Tests remaining: ${sub.testsLeft ?? ''}`;
+  } else {
+    try { q('sub-banner').classList.add('hidden'); } catch(_){}
+    try { q('active-sub-badge').classList.add('hidden'); } catch(_){}
+  }
+
+  // Load tests from GAS
+  if (isAPI()) {
+    const testsRes = await gasGet('getTests');
+    if (testsRes?.success && testsRes.tests) {
+      // GAS returns flat array; group by category and map field names
+      const grouped = { police:[], talathi:[], gramsevak:[], arogya:[] };
+      testsRes.tests.forEach(t => {
+        const cat = t.category;
+        if (!grouped[cat]) grouped[cat] = [];
+        grouped[cat].push({
+          id:         t.test_id,
+          name:       t.title,
+          category:   t.category,
+          time:       parseInt(t.duration) || 60,
+          questions:  parseInt(t.total_marks) || 0,
+          type:       t.status === 'free' ? 'free' : (t.status === 'active' ? 'paid' : t.status),
+          negMarking: t.negative_mark && t.negative_mark !== '0' && t.negative_mark !== 0,
+          shuffle:    t.shuffle_questions === 'yes',
+          status:     t.status
+        });
+      });
+      DB.tests = grouped;
+    }
+  }
+
+  // Load plans from GAS
+  if (isAPI()) {
+    const plansRes = await gasGet('getPlans');
+    if (plansRes?.success && plansRes.plans) {
+      // Map GAS field names to frontend field names
+      DB.plans = plansRes.plans.map(p => ({
+        id:       p.plan_id,
+        name:     p.name,
+        price:    parseInt(p.price) || 0,
+        tests:    parseInt(p.tests_count) || 0,
+        validity: parseInt(p.duration_days) || 30,
+        desc:     p.name,
+        popular:  p.is_popular === 'yes' || p.is_popular === true,
+        features: p.features ? p.features.split(/[\n|]/).map(f=>f.trim()).filter(Boolean) : []
+      }));
+    }
+  }
+
+  renderTestList('police');
+  renderLandingPricing();
+  renderResultsTable();
+  loadLeaderboard('police');
+  renderAdminOffersInDash();
+}
+
+function showDashTab(tab) {
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+  document.getElementById('dash-'+tab).classList.add('active');
+  document.querySelectorAll('.sidebar-nav-item').forEach(item=>item.classList.remove('active'));
+  if (event?.currentTarget) event.currentTarget.classList.add('active');
+}
+
+function selectExamCat(el, cat) {
+  document.querySelectorAll('.exam-selector-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  currentExamCat=cat;
+  renderTestList(cat);
+  const names={police:'पोलीस भरती',talathi:'तलाठी भरती',gramsevak:'ग्रामसेवक',arogya:'आरोग्य सेवक'};
+  document.getElementById('test-list-title').textContent=names[cat]+' — चाचण्या';
+}
+
+function renderTestList(cat) {
+  const tests=DB.tests[cat]||[];
+  const container=document.getElementById('test-list-container');
+  const hasSub=currentUser?.subscription;
+  container.innerHTML=tests.map(t => {
+    const isFree=t.type==='free';
+    const isUnlocked=isFree||hasSub;
+    return `<div class="test-card">
+      <span class="test-card-icon">${isFree?'🆓':'🔒'}</span>
+      <div class="test-card-info">
+        <div class="test-card-name">${t.name}</div>
+        <div class="test-card-meta">⏱ ${t.time} मिनिटे • 📝 ${t.questions} प्रश्न • ${t.negMarking?'⚠️ Negative Marking':'✅ No Negative'}</div>
+      </div>
+      <div class="test-card-actions">
+        <span class="badge ${isFree?'badge-free':'badge-locked'}">${isFree?'मोफत':'Premium'}</span>
+        ${isUnlocked
+          ? `<button class="btn btn-primary btn-sm" onclick="startTest('${t.id}','${t.name}',${t.time},${t.negMarking},${t.shuffle})">सुरू करा</button>`
+          : `<button class="btn btn-accent btn-sm" onclick="showDashTab('plans');setTimeout(()=>showPage('dashboard'),0)">Unlock करा</button>`
+        }
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderAdminOffersInDash() { renderLandingPricing(); }
+
+function switchTestsTab(tab) {
+  ['available','completed'].forEach(t => {
+    document.getElementById(t+'-tests-list').classList.toggle('hidden', t!==tab);
+  });
+  document.querySelectorAll('.tab-btn').forEach((b,i) => {
+    b.classList.toggle('active', (i===0&&tab==='available')||(i===1&&tab==='completed'));
+  });
+  if (tab==='available') {
+    const all=Object.values(DB.tests).flat();
+    document.getElementById('available-tests-list').innerHTML=all.map(t=>`
+      <div class="test-card">
+        <span class="test-card-icon">${t.type==='free'?'🆓':'🔒'}</span>
+        <div class="test-card-info">
+          <div class="test-card-name">${t.name}</div>
+          <div class="test-card-meta">⏱ ${t.time} मि • 📝 ${t.questions} प्रश्न</div>
+        </div>
+        <div class="test-card-actions">
+          <span class="badge ${t.type==='free'?'badge-free':'badge-locked'}">${t.type==='free'?'मोफत':'Premium'}</span>
+          <button class="btn btn-primary btn-sm" onclick="startTest('${t.id}','${t.name}',${t.time},${t.negMarking},${t.shuffle})">सुरू करा</button>
+        </div>
+      </div>`).join('');
+  }
+  if (tab==='completed') {
+    const ur=DB.results.filter(r=>r.userId===currentUser?.id);
+    document.getElementById('completed-tests-list').innerHTML=!ur.length
+      ? '<div class="text-center p-20 text-muted">अजून कोणतीही चाचणी पूर्ण केली नाही.</div>'
+      : ur.map(r=>`<div class="test-card">
+          <span class="test-card-icon">✅</span>
+          <div class="test-card-info">
+            <div class="test-card-name">${r.testName}</div>
+            <div class="test-card-meta">Score: ${r.score}/${r.total} • Accuracy: ${r.accuracy}% • ${r.date}</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="viewResult(${r.id})">निकाल पाहा</button>
+        </div>`).join('');
+  }
+}
+
+// ══════════════════════════════════
+// CBT ENGINE
+// ══════════════════════════════════
+async function startTest(testId, testName, timeMinutes, negMarking, shuffle) {
+  let questions = [...DB.sampleQuestions];
+
+  // Try loading live questions from API
+  if (isAPI()) {
+    const res = await gasGet('getQuestions', { test_id: testId, shuffle: shuffle?'yes':'no' });
+    if (res?.success && res.questions?.length) {
+      questions = res.questions.map(q => ({
+        id: q.q_id, question: q.question, options: q.options,
+        correct: null, // server-side scoring — no correct answer sent
+        marks: q.marks, negMarks: q.negative_marks, subject: q.subject
+      }));
+    }
+  }
+
+  if (shuffle) questions = shuffleArr(questions);
+
+  cbtState = {
+    questions, currentIndex:0, answers:{}, marked:{},
+    timeLeft:timeMinutes*60, testId, testName, negMarking,
+    startTime:Date.now(), submitted:false, timer:null
+  };
+
+  document.getElementById('cbt-test-title').textContent=testName;
+  document.getElementById('cbt-test-meta').textContent=`${questions.length} प्रश्न • ${timeMinutes} मिनिटे`;
+
+  renderPalette(); renderQuestion(); startTimer(); showPage('cbt');
+}
+
+function shuffleArr(arr) {
+  const a=[...arr];
+  for (let i=a.length-1;i>0;i--) {
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function renderQuestion() {
+  const {questions,currentIndex,answers,marked}=cbtState;
+  const q=questions[currentIndex];
+  if (!q) return;
+
+  document.getElementById('q-number').textContent=`प्रश्न ${currentIndex+1} / ${questions.length}`;
+  document.getElementById('q-subject-badge').textContent=q.subject;
+  document.getElementById('q-marks-badge').textContent=`+${q.marks} / -${q.negMarks||0}`;
+  document.getElementById('q-text').textContent=q.question;
+
+  const selAns=answers[currentIndex];
+  const sub=cbtState.submitted;
+  document.getElementById('options-list').innerHTML=q.options.map((opt,oi)=>{
+    let cls='option-item';
+    if (!sub && selAns===oi) cls+=' selected';
+    if (sub && q.correct!==null && oi===q.correct) cls+=' correct';
+    if (sub && selAns===oi && q.correct!==null && oi!==q.correct) cls+=' incorrect';
+    if (sub && selAns===oi && q.correct===null) cls+=' selected'; // server scored
+    return `<li class="${cls}" onclick="${sub?'':'`selectOption(${oi})`'}" style="${sub?'cursor:default':''}">
+      <div class="option-letter">${['A','B','C','D'][oi]}</div>
+      <div class="option-text">${opt}</div>
+    </li>`;
+  }).join('');
+
+  const expBox=document.getElementById('explanation-box');
+  if (sub && q.explanation) {
+    expBox.classList.remove('hidden');
+    document.getElementById('explanation-text').textContent=q.explanation;
+  } else { expBox.classList.add('hidden'); }
+
+  document.getElementById('mark-review-btn').textContent=marked[currentIndex]?'🔖 Review हटवा':'🔖 Review साठी';
+  updatePalette();
+}
+
+function selectOption(optIdx) {
+  if (cbtState.submitted) return;
+  cbtState.answers[cbtState.currentIndex]=optIdx;
+  renderQuestion(); updatePaletteStats();
+}
+function nextQuestion()   { if (cbtState.currentIndex<cbtState.questions.length-1){ cbtState.currentIndex++; renderQuestion(); } }
+function prevQuestion()   { if (cbtState.currentIndex>0){ cbtState.currentIndex--; renderQuestion(); } }
+function markForReview()  { const i=cbtState.currentIndex; cbtState.marked[i]=!cbtState.marked[i]; renderQuestion(); updatePalette(); }
+function clearAnswer()    { delete cbtState.answers[cbtState.currentIndex]; renderQuestion(); updatePaletteStats(); }
+function goToQuestion(i)  { cbtState.currentIndex=i; renderQuestion(); }
+
+function renderPalette() {
+  const grid=document.getElementById('palette-grid');
+  grid.innerHTML=cbtState.questions.map((_,i)=>`<button class="palette-btn" id="pal-btn-${i}" onclick="goToQuestion(${i})">${i+1}</button>`).join('');
+  updatePalette();
+}
+
+function updatePalette() {
+  const {questions,answers,marked,currentIndex}=cbtState;
+  questions.forEach((_,i)=>{
+    const btn=document.getElementById('pal-btn-'+i);
+    if (!btn) return;
+    btn.className='palette-btn';
+    const isAns=answers[i]!==undefined, isMark=marked[i];
+    if (isMark&&isAns) btn.classList.add('marked-answered');
+    else if (isMark) btn.classList.add('marked');
+    else if (isAns) btn.classList.add('answered');
+    if (i===currentIndex) btn.classList.add('current');
+  });
+  updatePaletteStats();
+}
+
+function updatePaletteStats() {
+  const {questions,answers,marked}=cbtState;
+  document.getElementById('pal-answered').textContent=Object.keys(answers).length;
+  document.getElementById('pal-unanswered').textContent=questions.length-Object.keys(answers).length;
+  document.getElementById('pal-marked').textContent=Object.values(marked).filter(Boolean).length;
+}
+
+function startTimer() {
+  if (cbtState.timer) clearInterval(cbtState.timer);
+  cbtState.timer=setInterval(()=>{
+    cbtState.timeLeft--;
+    updateTimerDisplay();
+    if (cbtState.timeLeft<=0){ clearInterval(cbtState.timer); submitTest(); }
+  },1000);
+}
+
+function updateTimerDisplay() {
+  const t=cbtState.timeLeft;
+  const el=document.getElementById('cbt-timer');
+  el.textContent=`⏱ ${Math.floor(t/60).toString().padStart(2,'0')}:${(t%60).toString().padStart(2,'0')}`;
+  el.className='cbt-timer';
+  if (t<300) el.classList.add('danger'); else if (t<600) el.classList.add('warning');
+}
+
+function showSubmitConfirm() {
+  const {questions,answers,marked}=cbtState;
+  const ans=Object.keys(answers).length, mrk=Object.values(marked).filter(Boolean).length;
+  document.getElementById('submit-summary').innerHTML=`उत्तर दिले: <strong>${ans}/${questions.length}</strong> &nbsp;|&nbsp; Review: <strong>${mrk}</strong> &nbsp;|&nbsp; न सोडवलेले: <strong>${questions.length-ans}</strong>`;
+  openModal('submit-modal');
+}
+
+async function submitTest() {
+  closeModal('submit-modal');
+  clearInterval(cbtState.timer);
+  cbtState.submitted=true;
+  renderQuestion();
+
+  const {questions,answers,negMarking,testId,testName,startTime}=cbtState;
+  const timeSpent=Math.floor((Date.now()-startTime)/1000);
+
+  // Server-side scoring
+  if (isAPI() && currentUser?.user_id) {
+    showToast('निकाल तयार होत आहे...','');
+    const res=await gasPost('submitResult',{ user_id:currentUser.user_id, test_id:testId, answers, time_taken:timeSpent });
+    if (res?.success) {
+      const r=res.result;
+      const resultObj={
+        id:DB.results.length+1, userId:currentUser.user_id, testId, testName,
+        score:r.score, total:r.total_marks, correct:r.correct, wrong:r.wrong, skipped:r.skipped,
+        negativeMarks:r.negative_marks,
+        accuracy:r.correct>0?Math.round((r.correct/(r.correct+r.wrong))*100):0,
+        timeSpent, rank:r.rank, percentile:r.percentile,
+        subjectStats:_buildSubjectStats(),
+        date:new Date().toLocaleDateString('mr-IN'),
+        questions:(res.questions||questions).map((q,i)=>({
+          ...q, correct:q.correct_answer??q.correct,
+          userAnswer:answers[i], isCorrect:answers[i]===(q.correct_answer??q.correct), isSkipped:answers[i]===undefined
+        }))
+      };
+      DB.results.push(resultObj);
+      if (currentUser) currentUser.testsAttempted++;
+      showResultPage(resultObj); return;
+    }
+  }
+
+  // Local scoring fallback
+  let correct=0,wrong=0,skipped=0,posMarks=0,negMarks=0;
+  questions.forEach((q,i)=>{
+    if (answers[i]===undefined){ skipped++; return; }
+    if (answers[i]===q.correct){ correct++; posMarks+=q.marks; }
+    else { wrong++; if (negMarking) negMarks+=q.negMarks; }
+  });
+  const totalMarks=questions.reduce((s,q)=>s+q.marks,0);
+  const netScore=Math.max(0,posMarks-negMarks);
+  const accuracy=correct>0?Math.round((correct/(correct+wrong))*100):0;
+  const rank=Math.floor(Math.random()*500)+1;
+  const percentile=Math.max(50,100-Math.floor(rank/12));
+  const resultObj={
+    id:DB.results.length+1, userId:currentUser?.id, testId, testName,
+    score:netScore.toFixed(2), total:totalMarks, correct, wrong, skipped,
+    negativeMarks:negMarks.toFixed(2), accuracy, timeSpent, rank, percentile,
+    subjectStats:_buildSubjectStats(),
+    date:new Date().toLocaleDateString('mr-IN'),
+    questions:questions.map((q,i)=>({...q,userAnswer:answers[i],isCorrect:answers[i]===q.correct,isSkipped:answers[i]===undefined}))
+  };
+  DB.results.push(resultObj);
+  if (currentUser){ currentUser.testsAttempted++; document.getElementById('stat-total').textContent=DB.results.filter(r=>r.userId===currentUser.id).length; }
+  showResultPage(resultObj);
+}
+
+function _buildSubjectStats() {
+  const {questions,answers}=cbtState; const stats={};
+  questions.forEach((q,i)=>{
+    const s=q.subject; if (!stats[s]) stats[s]={correct:0,total:0};
+    stats[s].total++;
+    if (answers[i]===q.correct) stats[s].correct++;
+  });
+  return stats;
+}
+
+// ══════════════════════════════════
+// RESULT PAGE
+// ══════════════════════════════════
+function showResultPage(r) {
+  const pct=Math.round((parseFloat(r.score)/r.total)*100);
+  const [grade,icon]=pct>=80?['उत्कृष्ट! 🎉','🏆']:pct>=60?['चांगले! 👍','✅']:pct>=40?['सरासरी — अधिक सराव करा','📚']:['कमी — कठोर मेहनत करा','💪'];
+  const q=id=>document.getElementById(id);
+  q('result-grade-icon').textContent=icon;
+  q('result-score').textContent=r.score;
+  q('result-total').textContent=`/ ${r.total}`;
+  q('result-grade').textContent=grade;
+  q('rs-correct').textContent=r.correct;
+  q('rs-wrong').textContent=r.wrong;
+  q('rs-skipped').textContent=r.skipped;
+  q('rs-accuracy').textContent=r.accuracy+'%';
+  q('res-rank').textContent='#'+r.rank;
+  q('res-percentile').textContent=r.percentile+'%';
+  const m=Math.floor(r.timeSpent/60),s=r.timeSpent%60;
+  q('res-time').textContent=`${m}m ${s}s`;
+  q('res-negative').textContent='-'+r.negativeMarks;
+  q('res-net').textContent=r.score;
+
+  const sbars=q('subject-analysis-bars');
+  sbars.innerHTML=Object.entries(r.subjectStats||{}).map(([sub,st])=>{
+    const p=st.total>0?Math.round((st.correct/st.total)*100):0;
+    const c=p>=70?'#16a34a':p>=40?'#d97706':'#dc2626';
+    return `<div class="chart-bar">
+      <div class="chart-bar-label">${sub}</div>
+      <div class="chart-bar-track"><div class="chart-bar-fill" style="width:${p}%;background:${c}">${p}%</div></div>
+      <div style="font-size:12px;color:var(--text-muted);min-width:50px">${st.correct}/${st.total}</div>
+    </div>`;
+  }).join('');
+
+  renderQuestionReview(r.questions,'all');
+  window._currentResult=r;
+  showPage('result');
+}
+
+function filterReview(f) { if (window._currentResult) renderQuestionReview(window._currentResult.questions,f); }
+
+function renderQuestionReview(questions,filter) {
+  const filtered=filter==='all'?questions:filter==='wrong'?questions.filter(q=>!q.isCorrect&&!q.isSkipped):questions.filter(q=>q.isSkipped);
+  const L=['A','B','C','D'];
+  document.getElementById('question-review-list').innerHTML=filtered.map(q=>{
+    const icon=q.isSkipped?'⏭':q.isCorrect?'✅':'❌';
+    const correctIdx=q.correct??q.correct_answer;
+    return `<div style="border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;margin-bottom:10px;${q.isCorrect?'border-left:3px solid var(--success)':!q.isSkipped?'border-left:3px solid var(--danger)':'border-left:3px solid var(--text-light)'}">
+      <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:8px">
+        <span>${icon}</span>
+        <div style="flex:1;font-size:14px;font-weight:500">${q.question}</div>
+        <span class="badge badge-primary" style="font-size:11px">${q.subject}</span>
+      </div>
+      ${!q.isSkipped?`<div style="font-size:13px;color:var(--text-muted)">तुमचे उत्तर: <strong style="color:${q.isCorrect?'var(--success)':'var(--danger)'}">${q.userAnswer!==undefined?L[q.userAnswer]+'. '+q.options[q.userAnswer]:'--'}</strong>${!q.isCorrect&&correctIdx!==null&&correctIdx!==undefined?` &nbsp;| बरोबर उत्तर: <strong style="color:var(--success)">${L[correctIdx]}. ${q.options[correctIdx]}</strong>`:''}</div>`:`<div style="font-size:13px;color:var(--text-muted)">बरोबर उत्तर: ${correctIdx!==null&&correctIdx!==undefined?`<strong style="color:var(--success)">${L[correctIdx]}. ${q.options[correctIdx]}</strong>`:'(सर्व्हर तपासेल)'}</div>`}
+      ${q.explanation?`<div style="font-size:12px;color:var(--success);margin-top:6px;padding:8px;background:#f0fdf4;border-radius:6px">💡 ${q.explanation}</div>`:''}
+    </div>`;
+  }).join('')||'<div class="text-center p-20 text-muted">या फिल्टरमध्ये प्रश्न नाहीत</div>';
+}
+
+// ══════════════════════════════════
+// LEADERBOARD
+// ══════════════════════════════════
+async function loadLeaderboard(cat) {
+  if (isAPI()) {
+    const res=await gasGet('getLeaderboard',{limit:10});
+    if (res?.success && res.leaderboard?.length) {
+      document.getElementById('leaderboard-list').innerHTML=res.leaderboard.map(d=>{
+        const rc=d.rank===1?'gold':d.rank===2?'silver':d.rank===3?'bronze':'';
+        const md=d.rank===1?'🥇':d.rank===2?'🥈':d.rank===3?'🥉':'';
+        return `<div class="leaderboard-row">
+          <div class="leaderboard-rank ${rc}">${md||d.rank}</div>
+          <div class="leaderboard-avatar">${d.name.charAt(0)}</div>
+          <div class="leaderboard-name">${d.name}</div>
+          <div><div class="leaderboard-score">${d.score}</div><div class="leaderboard-percent">${d.percentage||0}%</div></div>
+        </div>`;
+      }).join(''); return;
+    }
+  }
+  // Demo leaderboard
+  const names=[['राहुल','पाटील'],['प्रिया','शिंदे'],['अमित','कुलकर्णी'],['स्नेहा','जाधव'],['विशाल','मोरे'],['रिया','देशमुख'],['सूरज','तांबे'],['पूजा','गायकवाड'],['आकाश','सोनावणे'],['निलम','वाघमारे']];
+  const data=names.map((n,i)=>({rank:i+1,name:n[0]+' '+n[1].charAt(0)+'.',score:Math.round(85-i*3.5+Math.random()*5),percent:Math.round(92-i*4)}));
+  document.getElementById('leaderboard-list').innerHTML=data.map(d=>{
+    const rc=d.rank===1?'gold':d.rank===2?'silver':d.rank===3?'bronze':'';
+    const md=d.rank===1?'🥇':d.rank===2?'🥈':d.rank===3?'🥉':'';
+    return `<div class="leaderboard-row">
+      <div class="leaderboard-rank ${rc}">${md||d.rank}</div>
+      <div class="leaderboard-avatar">${d.name.charAt(0)}</div>
+      <div class="leaderboard-name">${d.name}</div>
+      <div><div class="leaderboard-score">${d.score}/30</div><div class="leaderboard-percent">${d.percent}%</div></div>
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════
+// RESULTS TABLE
+// ══════════════════════════════════
+function renderResultsTable() {
+  const ur=DB.results.filter(r=>r.userId===currentUser?.id);
+  const tbody=document.getElementById('results-table-body');
+  if (!tbody) return;
+  tbody.innerHTML=!ur.length
+    ? '<tr><td colspan="6" class="text-center text-muted">अजून कोणतीही चाचणी दिली नाही</td></tr>'
+    : ur.map(r=>`<tr>
+        <td>${r.testName}</td>
+        <td><strong>${r.score}/${r.total}</strong></td>
+        <td><span class="badge ${r.accuracy>=70?'badge-success':r.accuracy>=40?'badge-warning':'badge-danger'}">${r.accuracy}%</span></td>
+        <td>#${r.rank}</td>
+        <td>${r.date}</td>
+        <td><button class="btn btn-ghost btn-sm" onclick="viewResult(${r.id})">पाहा</button></td>
+      </tr>`).join('');
+}
+
+function viewResult(id) { const r=DB.results.find(x=>x.id===id); if(r) showResultPage(r); }
+
+// ══════════════════════════════════
+// PAYMENT
+// ══════════════════════════════════
+async function submitPayment() {
+  const utr=document.getElementById('utr-input').value.trim();
+  const plan=window._selectedPlan;
+  if (!utr) { showToast('UTR नंबर टाका','danger'); return; }
+  if (utr.length<8) { showToast('Valid UTR नंबर टाका','danger'); return; }
+
+  showToast('पेमेंट जमा होत आहे...','');
+
+  if (isAPI() && currentUser) {
+    const res=await gasPost('submitPayment',{
+      user_id:currentUser.id||currentUser.user_id, user_name:currentUser.name,
+      mobile:currentUser.mobile, plan_id:plan?.id||'manual',
+      plan_name:plan?.name||'Unknown', amount:plan?.price||0, utr
+    });
+    if (res?.success) {
+      document.getElementById('payment-success-msg').classList.remove('hidden');
+      document.getElementById('utr-input').value='';
+      showToast('✅ पेमेंट जमा झाले! Admin Verification (24-48 तास)','success'); return;
+    }
+    if (res?.error) { showToast(res.error,'danger'); return; }
+  }
+
+  const payment={id:DB.payments.length+1,userId:currentUser?.id,userName:currentUser?.name,mobile:currentUser?.mobile,plan:plan?.name||'Unknown',amount:plan?.price||0,utr,status:'pending',date:new Date().toLocaleDateString('en-IN')};
+  DB.payments.push(payment);
+  document.getElementById('payment-success-msg').classList.remove('hidden');
+  document.getElementById('utr-input').value='';
+  showToast('पेमेंट जमा झाले! Verification प्रतीक्षेत.','success');
+}
+
+// ══════════════════════════════════
+// ADMIN PANEL
+// ══════════════════════════════════
+async function loadAdminPanel() {
+  renderAdminUsers(); renderAdminPayments('pending'); renderAdminTests(); renderAdminOffers(); renderAdminActivity();
+  // Update stats from admin summary
+  document.getElementById('a-total-users').textContent=DB.users.length;
+  document.getElementById('a-revenue').textContent='₹'+DB.payments.filter(p=>p.status==='approved').reduce((s,p)=>s+p.amount,0);
+  document.getElementById('a-pending').textContent=DB.payments.filter(p=>p.status==='pending').length;
+  document.getElementById('a-tests').textContent=Object.values(DB.tests).flat().length;
+
+  if (!isAPI()) return;
+  // Load real stats
+  const stats=await gasGet('getAdminDashboard');
+  if (stats?.success) {
+    const s=stats.stats, q=id=>document.getElementById(id);
+    if (q('a-total-users')) q('a-total-users').textContent=(s.totalUsers||0).toLocaleString();
+    if (q('a-revenue'))     q('a-revenue').textContent='₹'+(s.totalRevenue||0).toLocaleString();
+    if (q('a-pending'))     q('a-pending').textContent=s.pendingPayments||0;
+    if (q('a-tests'))       q('a-tests').textContent=(s.totalTests||0).toLocaleString();
+  }
+  // Load real payments
+  const pays=await gasGet('getAdminPayments');
+  if (pays?.success) {
+    const map=p=>({id:p.payment_id||p.id,payment_id:p.payment_id,userId:p.user_id,userName:p.user_name,mobile:p.mobile,plan:p.plan_name,amount:p.amount,utr:p.utr,status:p.status,date:(p.submitted_at||'').split('T')[0]});
+    DB.payments=[...(pays.pending||[]).map(map),...(pays.approved||[]).map(map)];
+    renderAdminPayments('pending');
+  }
+  // Load real users
+  const users=await gasGet('getAdminUsers');
+  if (users?.success) {
+    DB.users=users.users.map(u=>({id:u.user_id,user_id:u.user_id,name:u.name,mobile:u.mobile,district:u.district,active:u.status==='active',testsAttempted:parseInt(u.tests_attempted)||0,subscription:u.plan&&u.plan!=='free'?{plan:u.plan,expiry:u.plan_expiry,testsLeft:99}:null}));
+    renderAdminUsers();
+  }
+}
+
+function showAdminTab(tab) {
+  document.querySelectorAll('#page-admin .tab-pane').forEach(p=>p.classList.remove('active'));
+  document.getElementById('admin-'+tab).classList.add('active');
+  document.querySelectorAll('#page-admin .sidebar-nav-item').forEach(item=>item.classList.remove('active'));
+  if (event?.currentTarget) event.currentTarget.classList.add('active');
+}
+
+function renderAdminUsers() {
+  const tbody=document.getElementById('admin-users-table');
+  if (!tbody) return;
+  tbody.innerHTML=DB.users.map(u=>`
+    <tr>
+      <td><strong>${u.name}</strong></td>
+      <td>${u.mobile}</td>
+      <td>${u.district||'--'}</td>
+      <td><span class="badge ${u.active?'badge-success':'badge-danger'}">${u.active?'Active':'Inactive'}</span></td>
+      <td>${u.testsAttempted}</td>
+      <td>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-sm btn-ghost" onclick="toggleUserStatus('${u.id}')">${u.active?'🔒 Deactivate':'✅ Activate'}</button>
+          <button class="btn btn-sm btn-primary" onclick="unlockTestsManually('${u.id}')">🔓 Unlock</button>
+        </div>
+      </td>
+    </tr>`).join('');
+}
+
+function filterUsers(val) {
+  document.querySelectorAll('#admin-users-table tr').forEach(r=>{ r.style.display=r.textContent.toLowerCase().includes(val.toLowerCase())?'':'none'; });
+}
+
+async function toggleUserStatus(id) {
+  const user=DB.users.find(u=>String(u.id)===String(id));
+  if (!user) return;
+  user.active=!user.active;
+  if (isAPI()) await gasPost('toggleUserStatus',{user_id:id,status:user.active?'active':'inactive'});
+  renderAdminUsers(); showToast('User status updated','success');
+}
+
+async function unlockTestsManually(id) {
+  const user=DB.users.find(u=>String(u.id)===String(id));
+  if (!user) return;
+  user.subscription={plan:'Admin Unlocked',expiry:'2026-12-31',testsLeft:25};
+  if (isAPI()) await gasPost('unlockTests',{user_id:id,plan_id:'plan_10'});
+  renderAdminUsers(); showToast(`${user.name} साठी tests unlock झाले!`,'success');
+}
+
+function renderAdminPayments(status) {
+  const payments=DB.payments.filter(p=>p.status===status);
+  const el=document.getElementById(`admin-${status}-payments`);
+  if (!el) return;
+  if (!payments.length) { el.innerHTML=`<div class="text-center p-20 text-muted">कोणतेही ${status} payment नाही</div>`; return; }
+  el.innerHTML=payments.map(p=>`
+    <div class="card mb-16">
+      <div class="card-body">
+        <div class="flex-between mb-12">
+          <div>
+            <div style="font-weight:700;font-size:16px">${p.userName}</div>
+            <div class="text-muted text-sm">📱 ${p.mobile} • ${p.date}</div>
+          </div>
+          <span class="badge ${p.status==='pending'?'badge-warning':p.status==='approved'?'badge-success':'badge-danger'}">${p.status.toUpperCase()}</span>
+        </div>
+        <div class="grid-2">
+          <div><span class="text-muted text-sm">Plan:</span> <strong>${p.plan}</strong></div>
+          <div><span class="text-muted text-sm">Amount:</span> <strong style="color:var(--success)">₹${p.amount}</strong></div>
+          <div><span class="text-muted text-sm">UTR:</span> <strong style="font-family:monospace">${p.utr}</strong></div>
+        </div>
+        ${status==='pending'?`<div style="display:flex;gap:10px;margin-top:14px">
+          <button class="btn btn-danger btn-sm" onclick="updatePayment('${p.id}','rejected')">❌ Reject</button>
+          <button class="btn btn-success" onclick="updatePayment('${p.id}','approved')">✅ Approve & Activate</button>
+        </div>`:''}
+      </div>
+    </div>`).join('');
+}
+
+function switchPaymentsTab(tab) {
+  ['pending','approved','rejected'].forEach(t=>{ document.getElementById(`admin-${t}-payments`).classList.toggle('hidden',t!==tab); });
+  document.querySelectorAll('#admin-payments .tab-btn').forEach((b,i)=>{ b.classList.toggle('active',['pending','approved','rejected'][i]===tab); });
+}
+
+async function updatePayment(payId, newStatus) {
+  const payment=DB.payments.find(p=>String(p.id)===String(payId));
+  if (!payment) return;
+  if (isAPI()) await gasPost(newStatus==='approved'?'approvePayment':'rejectPayment',{payment_id:payment.payment_id||payment.id});
+  payment.status=newStatus;
+  if (newStatus==='approved') {
+    const plan=DB.plans.find(p=>p.name===payment.plan);
+    const user=DB.users.find(u=>String(u.id)===String(payment.userId));
+    if (user&&plan) { const exp=new Date(Date.now()+plan.validity*86400000); user.subscription={plan:plan.name,expiry:exp.toLocaleDateString('en-IN'),testsLeft:plan.tests}; }
+    showToast(`✅ Payment approved! Tests activated for ${payment.userName}`,'success');
+    document.getElementById('a-pending').textContent=DB.payments.filter(p=>p.status==='pending').length;
+  } else { showToast('Payment rejected','danger'); }
+  renderAdminPayments('pending'); renderAdminPayments('approved'); renderAdminPayments('rejected');
+}
+
+function renderAdminTests() {
+  const tbody=document.getElementById('admin-tests-table');
+  if (!tbody) return;
+  const catName=id=>id.startsWith('p')?'पोलीस भरती':id.startsWith('t')?'तलाठी':id.startsWith('g')?'ग्रामसेवक':'आरोग्य सेवक';
+  tbody.innerHTML=Object.values(DB.tests).flat().map(t=>`
+    <tr>
+      <td><strong>${t.name}</strong></td>
+      <td>${catName(t.id)}</td>
+      <td>${t.questions}</td><td>${t.time}m</td>
+      <td><span class="badge ${t.type==='free'?'badge-success':'badge-warning'}">${t.type}</span></td>
+      <td><span class="badge ${t.status==='active'?'badge-success':'badge-gray'}">${t.status}</span></td>
+      <td><div style="display:flex;gap:6px">
+        <button class="btn btn-sm btn-ghost" onclick="showToast('Edit coming soon!','success')">✏️</button>
+        <button class="btn btn-sm btn-ghost" onclick="toggleTestStatus('${t.id}')">🔄</button>
+      </div></td>
+    </tr>`).join('');
+}
+
+function toggleTestStatus(testId) {
+  const t=Object.values(DB.tests).flat().find(t=>t.id===testId);
+  if (t){ t.status=t.status==='active'?'inactive':'active'; renderAdminTests(); showToast('Test status updated','success'); }
+}
+
+function renderAdminOffers() {
+  const grid=document.getElementById('admin-offers-grid');
+  if (!grid) return;
+  grid.innerHTML=DB.plans.map((p,i)=>`
+    <div class="card">
+      <div class="card-body">
+        <div class="flex-between mb-8">
+          <div style="font-weight:700;font-size:16px">${p.name}</div>
+          ${p.popular?'<span class="badge badge-primary">Popular</span>':''}
+        </div>
+        <div style="font-size:28px;font-weight:800;color:var(--primary)">₹${p.price}</div>
+        <div class="text-muted text-sm mt-8">${p.desc}</div>
+        <div class="text-sm mt-8">📝 ${p.tests===999?'Unlimited':p.tests} Tests • ⏳ ${p.validity} दिवस</div>
+        <div class="divider"></div>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-sm btn-ghost btn-full" onclick="editOffer(${i})">✏️ Edit</button>
+          <button class="btn btn-sm btn-danger" onclick="deleteOffer(${i})">🗑</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function openAddOfferModal() {
+  document.getElementById('offer-edit-index').value='-1';
+  document.getElementById('offer-modal-title').textContent='नवीन Plan जोडा';
+  ['offer-name','offer-price','offer-tests','offer-validity','offer-desc'].forEach(id=>document.getElementById(id).value='');
+  openModal('add-offer-modal');
+}
+
+function editOffer(idx) {
+  const p=DB.plans[idx];
+  document.getElementById('offer-edit-index').value=idx;
+  document.getElementById('offer-modal-title').textContent='Plan Edit करा';
+  document.getElementById('offer-name').value=p.name;
+  document.getElementById('offer-price').value=p.price;
+  document.getElementById('offer-tests').value=p.tests;
+  document.getElementById('offer-validity').value=p.validity;
+  document.getElementById('offer-desc').value=p.desc;
+  document.getElementById('offer-popular').value=p.popular.toString();
+  openModal('add-offer-modal');
+}
+
+async function saveOffer() {
+  const name=document.getElementById('offer-name').value.trim();
+  const price=parseInt(document.getElementById('offer-price').value);
+  const tests=parseInt(document.getElementById('offer-tests').value);
+  const validity=parseInt(document.getElementById('offer-validity').value);
+  const desc=document.getElementById('offer-desc').value.trim();
+  const popular=document.getElementById('offer-popular').value==='true';
+  if (!name||!price||!tests||!validity){ showToast('सर्व माहिती भरा','danger'); return; }
+  const editIdx=parseInt(document.getElementById('offer-edit-index').value);
+  const planData={name,price,tests,validity,desc,popular,features:[`${tests} Mock Tests`,'सर्व श्रेणी','Result Analysis','Leaderboard']};
+  if (editIdx>=0) { DB.plans[editIdx]={...DB.plans[editIdx],...planData}; showToast('Plan updated!','success'); }
+  else { DB.plans.push({id:DB.plans.length+1,...planData}); showToast('नवीन Plan जोडला!','success'); }
+  if (isAPI()) await gasPost(editIdx>=0?'updatePlan':'createPlan',{...planData,plan_id:DB.plans[editIdx]?.id});
+  closeModal('add-offer-modal'); renderAdminOffers(); renderLandingPricing();
+}
+
+function deleteOffer(idx) {
+  if (!confirm('हे Plan delete करायचे का?')) return;
+  DB.plans.splice(idx,1); renderAdminOffers(); renderLandingPricing(); showToast('Plan deleted','danger');
+}
+
+function openCreateTestModal() { openModal('create-test-modal'); }
+
+async function createTest() {
+  const name=document.getElementById('new-test-name').value.trim();
+  const cat=document.getElementById('new-test-cat').value;
+  const time=parseInt(document.getElementById('new-test-time').value);
+  const type=document.getElementById('new-test-type').value;
+  const negMarking=document.getElementById('new-test-neg').value==='true';
+  const shuffle=document.getElementById('new-test-shuffle').value==='true';
+  if (!name){ showToast('Test नाव टाका','danger'); return; }
+  const catKey={police:'p',talathi:'t',gramsevak:'g',arogya:'a'}[cat];
+  const id=catKey+(DB.tests[cat].length+1);
+  const newTest={id,name,questions:0,time,type,status:'active',negMarking,shuffle};
+  DB.tests[cat].push(newTest);
+  if (isAPI()) {
+    const res=await gasPost('createTest',{title:name,category:cat,duration:time,negative_mark:negMarking?0.25:0,shuffle_questions:shuffle,status:type});
+    if (res?.test_id) newTest.gas_id=res.test_id;
+  }
+  closeModal('create-test-modal'); renderAdminTests(); showToast(`Test "${name}" तयार झाला!`,'success');
+}
+
+function handleCSVUpload(input) {
+  const file=input.files[0]; if (!file) return;
+  const reader=new FileReader();
+  reader.onload=(e)=>{
+    const lines=e.target.result.split('\n').filter(l=>l.trim());
+    function parseCSV(line){ const r=[]; let c='',q=false; for(let i=0;i<line.length;i++){ if(line[i]==='"') q=!q; else if(line[i]===','&&!q){r.push(c);c='';}else c+=line[i]; } r.push(c); return r; }
+    const rows=lines.slice(1).map((l,idx)=>{
+      const c=parseCSV(l);
+      return {q_id:c[0]?.trim()||('q'+(idx+1)),question:c[1]?.trim(),option_a:c[2]?.trim(),option_b:c[3]?.trim(),option_c:c[4]?.trim(),option_d:c[5]?.trim(),correct_answer:isNaN(c[6])?'ABCD'.indexOf(c[6]?.trim().toUpperCase()):parseInt(c[6]),marks:parseFloat(c[7])||1,negative_marks:parseFloat(c[8])||0,subject:c[9]?.trim()||'General',explanation:c[10]?.trim()||''};
+    }).filter(r=>r.question);
+    window._csvRows=rows;
+    document.getElementById('csv-preview-card').classList.remove('hidden');
+    document.getElementById('csv-preview-title').textContent=`Preview: ${rows.length} प्रश्न`;
+    document.getElementById('csv-preview-body').innerHTML=rows.slice(0,5).map(r=>`<tr><td>${r.q_id}</td><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${r.question}</td><td>${r.option_a}</td><td>${r.option_b}</td><td>${r.option_c}</td><td>${r.option_d}</td><td><strong style="color:var(--success)">${['A','B','C','D'][r.correct_answer]||r.correct_answer}</strong></td><td>${r.subject}</td></tr>`).join('');
+    showToast(`CSV loaded: ${rows.length} questions`,'success');
+  };
+  reader.readAsText(file,'UTF-8');
+}
+
+async function uploadCSV() {
+  if (!window._csvRows?.length){ showToast('आधी CSV file निवडा','danger'); return; }
+  const testId=document.getElementById('csv-test-select')?.value||'general';
+  if (isAPI()) {
+    showToast('Questions upload होत आहेत...','');
+    const res=await gasPost('uploadQuestions',{test_id:testId,questions:window._csvRows});
+    if (res?.success) showToast(`✅ ${res.added} questions backend ला save झाले!`,'success');
+    else showToast('Upload failed: '+(res?.error||'Error'),'danger');
+  } else { showToast(`✅ ${window._csvRows.length} questions loaded! (Demo mode)`,'success'); }
+}
+
+function downloadSampleCSV() {
+  const csv=`question_id,question,option_a,option_b,option_c,option_d,correct_answer,marks,negative_marks,subject,explanation\n1,भारताची राजधानी कोणती?,मुंबई,दिल्ली,पुणे,नागपूर,1,1,0.25,Polity,दिल्ली ही भारताची राजधानी आहे\n2,महाराष्ट्र राज्याची स्थापना कधी झाली?,1 मे 1960,15 ऑगस्ट 1947,26 जानेवारी 1950,1 जानेवारी 1965,0,1,0.25,Maharashtra GK,1 मे 1960 रोजी महाराष्ट्र राज्य स्थापन झाले`;
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'})); a.download='sample_questions.csv'; a.click();
+}
+
+function savePaymentSettings() {
+  DB.settings.upiId=document.getElementById('settings-upi').value;
+  DB.settings.qrUrl=document.getElementById('settings-qr').value;
+  showToast('Payment settings saved!','success');
+}
+
+function renderAdminActivity() {
+  const el=document.getElementById('admin-activity-list');
+  if (!el) return;
+  const acts=[{icon:'👤',text:'नवीन user नोंदणी: अमित कुलकर्णी',time:'2 मि. पूर्वी'},{icon:'💳',text:'Payment received: ₹199',time:'15 मि. पूर्वी'},{icon:'📝',text:'Test completed: पोलीस भरती Mock Test 1',time:'32 मि. पूर्वी'},{icon:'✅',text:'Payment approved: प्रिया शिंदे (Pro Pack)',time:'1 तास पूर्वी'}];
+  el.innerHTML=acts.map(a=>`<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)"><span style="font-size:20px">${a.icon}</span><div style="flex:1;font-size:13px">${a.text}</div><div class="text-muted" style="font-size:12px;white-space:nowrap">${a.time}</div></div>`).join('');
+}
+
+// ══════════════════════════════════
+// PROFILE
+// ══════════════════════════════════
+function saveProfile() {
+  if (!currentUser) return;
+  currentUser.name=document.getElementById('profile-name-input').value;
+  currentUser.district=document.getElementById('profile-district-input').value;
+  document.getElementById('profile-name').textContent=currentUser.name;
+  document.getElementById('profile-avatar').textContent=currentUser.name.charAt(0);
+  document.getElementById('welcome-name').textContent=`नमस्कार, ${currentUser.name}! 👋`;
+  saveSession(currentUser);
+  showToast('प्रोफाईल जतन झाली!','success');
+}
+
+// ══════════════════════════════════
+// UTILS
+// ══════════════════════════════════
+function openModal(id) { document.getElementById(id).classList.add('open'); document.body.classList.add('modal-open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); document.body.classList.remove('modal-open'); }
+
+function showToast(msg, type='') {
+  const c=document.getElementById('toast-container');
+  const t=document.createElement('div');
+  t.className='toast '+type; t.textContent=msg; c.appendChild(t);
+  setTimeout(()=>{ t.style.opacity='0'; t.style.transition='opacity 0.3s'; setTimeout(()=>t.remove(),300); },3000);
+}
+
+function toggleMobilePalette() {
+  const p=document.getElementById('cbt-palette');
+  p.style.display=p.style.display==='block'?'':'block';
+}
+
+// Close modals on overlay click
+document.querySelectorAll('.modal-overlay').forEach(overlay=>{
+  overlay.addEventListener('click',e=>{ if(e.target===overlay) closeModal(overlay.id); });
+});
+
+// ══════════════════════════════════
+// AUTO RESTORE SESSION
+// ══════════════════════════════════
+(async function() {
+  const saved=loadSession();
+  if (!saved) { renderLandingPricing(); return; }
+  if (saved.isAdmin) {
+    isAdmin=true; currentUser=saved;
+    await loadAdminPanel(); showPage('admin');
+  } else {
+    currentUser=saved; isAdmin=false;
+    showPage('dashboard');
+    await loadDashboard();
+  }
+  renderLandingPricing();
+})();
+
+// PWA
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
